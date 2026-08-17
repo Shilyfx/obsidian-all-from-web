@@ -47,7 +47,7 @@ flowchart LR
 
 从 JavaScript 调用 `fetch()` 开始，浏览器生成 HTTP Request，接收 HTTP Response，再由脚本读取 Body。当前只需要理解这条数据流；CORS、凭据、流和取消属于下一层边界。
 
-## Core：第一次学习只看这里
+## Core
 
 ```text
 JavaScript 调用 fetch()
@@ -58,6 +58,8 @@ JavaScript 调用 fetch()
 ```
 
 `fetch()` 返回的 Promise fulfilled，只表示请求得到了可交付给脚本处理的响应对象；它不自动代表 HTTP 状态是 2xx，也不代表业务操作成功。
+
+## Later
 
 > [!note]- Later：本阶段以后再学
 > 下面的内容保留用于后续学习和查阅；当前不要从这里继续扩展。
@@ -299,6 +301,8 @@ xhr.send();
 
 </details>
 
+## Reference
+
 > [!info]- Reference：以后查阅
 > 术语表、关系链和资料用于回查，不属于当前第一次学习内容。
 
@@ -323,9 +327,9 @@ xhr.send();
 
 ## 关系链
 
-[[JavaScript Runtime]] → [[Fetch API]] → [[HTTP Request]] → Server → [[HTTP Response]] → Response Body → [[DOM]] / [[Data Pipeline]]
+[[JavaScript Runtime]] → Fetch API → [[HTTP Request]] → Server → [[HTTP Response]] → Response Body → [[DOM]] / [[Data Pipeline]]
 
-安全和状态约束：[[Fetch API]] → [[Same-Origin Policy]] → [[CORS]]；[[Cookie]] / [[Session]] → `credentials` → 身份关联。
+安全和状态约束：Fetch API → [[Same-Origin Policy]] → [[CORS]]；[[Cookie]] / [[Session]] → `credentials` → 身份关联。
 
 ## 学习资料
 

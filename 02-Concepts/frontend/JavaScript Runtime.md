@@ -19,15 +19,44 @@ source_quality: mixed
 
 # JavaScript Runtime
 
-## 一句话解释
+## Core
 
-JavaScript Runtime 是执行 JavaScript 代码并提供对象、事件和异步能力的运行环境；浏览器运行时还提供 DOM、Fetch 等 Web API。
+### 一句话解释
 
-## 它解决什么问题
+JavaScript Runtime 是执行 JavaScript 代码并提供对象、事件和异步能力的运行环境；在浏览器中，它还连接 DOM、Fetch 等 Web API。
 
-JavaScript 语言本身不包含网页、网络请求或定时器。运行时把语言执行器与宿主环境能力连接起来，使脚本能够响应事件、修改页面和发起请求。
+### 先回答一个问题：脚本为什么能改变页面并发起请求？
 
-## 它在系统中的位置
+```mermaid
+flowchart LR
+  A["JavaScript Code"] --> B["Runtime Engine"]
+  B --> C["Browser Web APIs"]
+  C --> D["DOM"]
+  C --> E["Fetch / Events"]
+  D --> F["Page Behavior"]
+  E --> F
+```
+
+JavaScript 语言本身只提供语言能力；浏览器宿主通过 Web APIs 把 DOM、Fetch、定时器和事件接入运行时，所以脚本才能读取页面、修改节点或请求数据。
+
+### 当前只需要记住
+
+- JavaScript 语言、Runtime Engine 和 Browser Web APIs 是三个层次；
+- DOM 是脚本操作页面的主要对象；
+- Fetch API 是脚本调用浏览器网络能力的接口；
+- `async/await` 改变写法，不会把网络请求变成同步阻塞；
+- 页面卡顿可能来自长时间同步任务，而不是网络慢。
+
+### 最小观察
+
+在 Chrome DevTools Console 中先执行同步代码，再调用一个定时器或 `fetch()`，通过 Console、Sources 和 Network 对照“脚本调用—Web API—页面/网络结果”。
+
+## Later
+
+<details>
+<summary>Later：执行模型、异步任务和调试入口</summary>
+
+### Runtime 在系统中的位置
 
 ```text
 Browser
@@ -36,17 +65,17 @@ Browser
 → Page Behavior
 ```
 
-## 核心机制
-
 需要区分三层：
 
-- JavaScript 语言：变量、函数、对象、Promise；
-- Runtime Engine：执行代码和管理内存；
-- Browser Web APIs：DOM、Fetch、Timers、Storage 等。
+| 层次 | 负责什么 | 例子 |
+| --- | --- | --- |
+| JavaScript 语言 | 语法、变量、函数、对象和 Promise | `const`、函数、`await` |
+| Runtime Engine | 执行代码、管理内存和当前执行上下文 | JavaScript 引擎 |
+| Browser Web APIs | 由浏览器宿主提供的页面、网络和计时能力 | DOM、Fetch、Timers、Storage |
 
-异步 API 通常先登记任务，完成后把回调或 Promise continuation 放回事件循环可处理的队列。
+异步 API 通常先登记任务；完成后把回调或 Promise continuation 交给事件循环处理。当前只需用它解释“为什么网络结果不会插入当前同步代码中”，不在本笔记展开完整 Event Loop 教程。
 
-## 一个最小例子
+### 一个最小例子
 
 ```js
 console.log('A');
@@ -54,52 +83,52 @@ setTimeout(() => console.log('B'), 0);
 console.log('C');
 ```
 
-通常先看到 `A`、`C`，再看到 `B`。重点不是记顺序，而是理解定时器回调不会插入当前同步执行栈。
+通常先看到 `A`、`C`，再看到 `B`。重点是定时器回调不会插入当前同步执行栈，而不是死记一个输出顺序。
 
-## 怎么观察到它
+### 调试与工程边界
 
-- Console 执行同步和异步代码；
-- Sources 设置断点；
-- Performance 观察任务和长任务；
-- Network 关联 Fetch 调用与响应完成时间。
+- Console 适合验证对象和调用结果；
+- Sources 可以设置断点、查看调用栈和变量；
+- Performance 可以观察任务和长任务；
+- Network 可以把 Fetch 调用与请求/响应时间关联起来；
+- Module、Bundler、Source Map、Web Worker 和 Garbage Collection 属于后续主题。
 
-## 常见误区
+### 当前待观察问题
 
-- JavaScript 语言和 Browser Web API 不是同一层。
-- `async/await` 改变代码写法，但不会把网络请求变成同步阻塞。
-- 页面卡顿可能来自长时间同步任务，而不是网络慢。
+- [ ] 一段脚本修改 DOM 时，修改发生在什么运行时对象上？
+- [ ] Fetch 返回后，哪个步骤读取 Response Body？
+- [ ] 页面卡顿时，如何区分长任务和网络等待？
 
-## 进阶入口
+</details>
 
-- Event Loop、Microtask 与 Macrotask；
-- Promise 链和异常传播；
-- Garbage Collection；
-- Web Worker；
-- Module、Bundler 与 Source Map。
+## Reference
 
-## 与已有知识的关系
+<details>
+<summary>Reference：术语、关系与资料</summary>
 
-- [[DOM]] 是运行时操作页面的主要对象；
-- [[Fetch API]] 连接 JavaScript 与 HTTP；
-- [[Chrome DevTools]] 用于断点和性能观察。
+### 关键术语
 
-
-## 关键术语
-
-| 术语 | 中文解释 | 关联作用 |
+| 术语 | 精确定义 | 关联作用 |
 | --- | --- | --- |
-| JavaScript Runtime | JavaScript Runtime 是执行 JavaScript 代码并提供对象、事件和异步能力的运行环境；浏览器运行时还提供 DOM、Fetch 等 Web API。 | 当前笔记的核心概念 |
-| HTML | 描述文档结构和语义的标记语言，浏览器据此构造 DOM。 | 本笔记需要与它区分或建立连接 |
-| DOM | HTML 解析后的运行时文档树，脚本可以读取和修改它。 | 本笔记需要与它区分或建立连接 |
-| JavaScript Runtime | 解析、执行 JavaScript 并调度异步任务的运行环境。 | 本笔记需要与它区分或建立连接 |
-| 工程约束 | 源代码与运行时结果的差异、事件顺序、性能和可访问性。 | 判断方案是否可靠 |
+| JavaScript | 浏览器中执行的脚本语言。 | 提供语言层的表达和控制逻辑。 |
+| Runtime Engine | 执行 JavaScript、管理内存和执行上下文的实现层。 | 把语言代码变成运行中的任务。 |
+| Web API | 浏览器宿主暴露给脚本的接口集合。 | 连接 DOM、Fetch、事件、存储和计时器。 |
+| Event | 浏览器或页面行为产生的通知对象。 | 连接用户输入、网络完成和脚本响应。 |
+| Promise | 表示异步操作未来完成或失败的对象。 | 连接 Fetch 与 JavaScript 异步控制流。 |
 
-## 关系链
+### 关系链
 
-[[Browser]] → [[JavaScript Runtime]] → [[DOM]]；源代码与运行时结果的差异、事件顺序、性能和可访问性。
+[[Browser]] → JavaScript Runtime → [[DOM]] / [[Fetch API]] / Events；[[Chrome DevTools]] 负责观察执行、网络和页面变化。
 
-## 当前掌握状态
+### 学习资料
+
+- [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)：JavaScript 语言和异步编程基础。
+- [MDN Web APIs](https://developer.mozilla.org/en-US/docs/Web/API)：浏览器宿主提供的 DOM、Fetch 和其他接口。
+
+### 学习记录
 
 - 状态：seed
-- 证据：已建立语言、运行时和 Web API 的边界，尚未记录事件循环实验。
-- 下一步：解释同步代码、Promise 和 Fetch 的执行顺序。
+- 证据：已建立语言、运行时和 Web API 的边界，尚无用户的异步或调试实验记录。
+- 下一步：解释同步代码、Promise 和 Fetch 的调用关系。
+
+</details>

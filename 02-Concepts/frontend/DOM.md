@@ -26,13 +26,19 @@ source_quality: mixed
 
 # DOM
 
-## 一句话解释
+## Core
+
+### 一句话解释
 
 DOM（Document Object Model，文档对象模型）是 Web 文档的标准化对象模型和编程接口。浏览器把 HTML 文本解析成由 `Document`、`Element`、`Text` 等节点组成的运行时树，JavaScript 通过这套接口读取、修改结构，并监听事件。
 
 DOM 不只是“HTML 的树形副本”：它还规定了节点对象之间的关系、属性与方法、事件传播以及文档变化的观察方式。
 
-## 视觉摘要
+### 先回答一个问题：DOM 和 HTML 到底是什么关系？
+
+DOM 是浏览器把 HTML 文本解析后建立的运行时对象树；它不是服务器上的文件，也不是原始响应文本。
+
+### 视觉摘要
 
 ```mermaid
 flowchart LR
@@ -44,7 +50,7 @@ flowchart LR
 
 从 HTML 文本开始，解析器创建运行时 DOM，脚本和 DevTools 再读取或修改它。当前只需要记住 DOM 是运行时对象，不是服务器原始 HTML；CSSOM、Render Tree 和 Layout 暂时只作为后续关联。
 
-## 它在系统中的位置
+### 它在系统中的位置
 
 ```text
 [[HTTP Response]] Body（HTML 文本）
@@ -55,7 +61,12 @@ flowchart LR
 → Layout / Paint / Composite
 ```
 
-## DOM 的构建过程
+## Later
+
+<details>
+<summary>Later：节点模型、事件、渲染与自动化边界</summary>
+
+### DOM 的构建过程
 
 浏览器导航得到 HTML 后，大致经历以下过程：
 
@@ -67,7 +78,7 @@ flowchart LR
 
 HTML 解析具有容错和修正行为，因此最终 DOM 不一定逐字对应 Network Response 中的原始 HTML。
 
-## 图示：HTML 如何变成 DOM 并继续影响页面
+### 图示：HTML 如何变成 DOM 并继续影响页面
 
 ```mermaid
 flowchart LR
@@ -88,7 +99,7 @@ flowchart LR
 
 这张图中的几个对象不在同一层：DOM 描述文档结构，CSSOM 描述样式规则，Render Tree 是结合结构和样式后用于显示的结果，Layout 和 Paint 才逐步走向屏幕像素。
 
-## DOM 的节点模型
+### DOM 的节点模型
 
 DOM 使用节点（Node）表达文档中的不同对象。常见节点包括：
 
@@ -119,7 +130,7 @@ Document
 
 `Element` 的属性、子节点和事件监听器属于运行时对象状态；它们不一定都能在原始 HTML 文本中找到对应的字面内容。
 
-## 查询、修改与事件
+### 查询、修改与事件
 
 ```js
 const title = document.querySelector('h1');
@@ -140,7 +151,7 @@ title.classList.add('highlight');
 
 如果需要观察节点变化，可以使用 `MutationObserver`；它观察的是 DOM 变化，不等于观察所有屏幕绘制变化。
 
-## DOM、HTML、CSSOM 与 Render Tree 的区别
+### DOM、HTML、CSSOM 与 Render Tree 的区别
 
 | 对象 | 本质 | 主要回答的问题 |
 | --- | --- | --- |
@@ -158,7 +169,7 @@ title.classList.add('highlight');
 - 页面最终显示的结构通常应在 Elements 面板观察，而不是只看 View Source；
 - 浏览器自动补全的 `html`、`head`、`body` 或修正的嵌套结构，可能使 DOM 与源码不同。
 
-## 与浏览器、爬虫和自动化的关系
+### 与浏览器、爬虫和自动化的关系
 
 - **浏览器**：DOM 是导航得到的 HTML 进入运行时后的结构表示；
 - **Chrome DevTools**：Elements 面板展示当前 DOM，DOM Breakpoint 可以帮助定位修改来源；
@@ -166,7 +177,7 @@ title.classList.add('highlight');
 - **自动化**：自动化框架通过 Locator、Frame 和等待条件读取 DOM，但 DOM 出现不一定代表数据已经稳定；
 - **Shadow DOM**：部分组件把内部 DOM 放在封装边界内，普通选择器未必可以直接穿透。
 
-## 一个可复现的观察实验
+### 一个可复现的观察实验
 
 1. 在 Chrome 中打开一个页面，分别保存 Network → Document → Response 和 Elements 面板内容；
 2. 在 Console 执行 `document.querySelector('body').append('runtime text')`；
@@ -174,7 +185,7 @@ title.classList.add('highlight');
 4. 在 Network 中确认后续 Fetch/XHR 是否返回了页面数据；
 5. 用 Elements 的 DOM Breakpoint 或 `MutationObserver` 观察哪个脚本修改了节点。
 
-## 常见误区
+### 常见误区
 
 - DOM 不是 HTML 源码，也不是服务器上的文件；
 - Network 中的 `Document` 是文档请求类型，JavaScript 中的 `document` 是 DOM 文档对象；
@@ -183,7 +194,7 @@ title.classList.add('highlight');
 - 爬虫解析初始 HTML 与浏览器读取最终 DOM 是两条不同的数据路径；
 - 修改 DOM 不会自动持久化到服务器，刷新页面后可能恢复原始状态。
 
-## 进阶入口
+### 进阶入口
 
 - [[HTML]]：DOM 的文本输入和解析来源；
 - [[JavaScript Runtime]]：脚本如何查询、修改 DOM 并处理事件；
@@ -192,10 +203,17 @@ title.classList.add('highlight');
 - [[Browser Automation]]：如何等待、定位和操作动态 DOM；
 - [[HTML Parser]]：爬虫如何在没有浏览器渲染时解析 Response Body。
 
-## 学习资料
+### 学习资料
 
 - [MDN: Document Object Model](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model)：DOM 的对象模型和 Web API 入口。
 - [WHATWG DOM Standard](https://dom.spec.whatwg.org/)：DOM 接口、节点和事件等标准定义。
+
+</details>
+
+## Reference
+
+<details>
+<summary>Reference：术语、关系与学习记录</summary>
 
 ## 关键术语
 
@@ -206,14 +224,15 @@ title.classList.add('highlight');
 | Element | 表示 HTML 元素的节点对象，包含标签、属性、子节点和相关方法。 | 页面结构和自动化定位的主要对象 |
 | Mutation | 对节点、属性或文本进行创建、删除、移动和修改的运行时变化。 | 连接 JavaScript、框架更新和观察机制 |
 | Render Tree | 结合 DOM 与 CSSOM 后形成、用于后续布局和绘制的显示结构。 | 解释 DOM 与屏幕像素之间的差异 |
-| 工程约束 | 解析修正、执行时机、事件传播、Shadow DOM、性能和安全输入。 | 判断 DOM 操作是否可靠 |
 
 ## 关系链
 
-[[HTML]] / [[HTTP Response]] → HTML Parser → [[DOM]] → [[JavaScript Runtime]] / Events → CSSOM + [[Chrome Rendering Pipeline]] → Layout / Paint；[[Chrome DevTools]]、[[Browser Automation]] 和 [[HTML Parser]] 分别负责观察、操作和非浏览器解析。
+[[HTML]] / [[HTTP Response]] → HTML Parser → DOM → [[JavaScript Runtime]] / Events → CSSOM + [[Chrome Rendering Pipeline]] → Layout / Paint；[[Chrome DevTools]]、[[Browser Automation]] 和 [[HTML Parser]] 分别负责观察、操作和非浏览器解析。
 
 ## 当前掌握状态
 
 - 状态：seed
 - 证据：已建立 HTML 与 DOM 的区分，尚未记录用户实际 Console 操作。
 - 下一步：用 Console 修改一个元素并解释修改路径。
+
+</details>
