@@ -24,15 +24,56 @@ source_quality: mixed
 
 # URL
 
-## 一句话解释
+## Core
 
-URL（Uniform Resource Locator，统一资源定位符）是描述“通过什么方式，到哪个位置，访问什么资源”的地址。
+### 一句话解释
 
-## 它解决什么问题
+URL（Uniform Resource Locator，统一资源定位符）是描述“用什么方案，到哪个主机的什么资源，并附带什么条件”的资源地址。
 
-没有 URL，浏览器和其他客户端无法用统一格式表达目标资源的位置、访问协议以及附加条件。
+### 先回答一个问题：URL 的每一部分分别影响什么？
 
-## 它在系统中的位置
+```mermaid
+flowchart LR
+  A["https"] --> B["example.com:443"]
+  B --> C["/articles"]
+  C --> D["?id=42"]
+  D --> E["#comments"]
+```
+
+```text
+https://example.com:443/articles?id=42#comments
+\___/   \_________/ \_/ \________/ \______/ \______/
+scheme     host     port   path       query   fragment
+```
+
+- `scheme`：访问方案，例如 `https`；
+- `host`：目标主机名，例如 `example.com`；
+- `port`：端口，未写时通常使用协议默认端口；
+- `path`：资源路径；
+- `query`：发送给服务器的查询参数；
+- `fragment`：页面内部位置，通常不会随 HTTP 请求发送。
+
+### 最小闭环
+
+```text
+Browser
+→ 解析 URL
+→ 形成 [[HTTP Request]] 的目标
+→ 服务器返回 [[HTTP Response]]
+```
+
+URL 是地址表达，不是响应内容，也不保证服务器一定存在对应资源。浏览器地址栏中的 URL 与页面后续 Fetch 发出的 URL 可以不同。
+
+### 最小观察
+
+在 Chrome DevTools → Network 中选中一个请求，比较地址栏 URL 和 Request URL；修改 `?query` 后重新访问，再观察请求目标和响应是否变化。
+
+## Later
+
+<details>
+<summary>Later：解析、来源边界与浏览器行为</summary>
+
+### URL 在系统中的位置
 
 ```text
 Web
@@ -41,86 +82,55 @@ Web
 → [[HTTP Request]] 的目标
 ```
 
-## 核心机制
+相对 URL 需要结合 Base URL 解析；重定向、脚本、表单和资源标签都可能生成新的 URL。地址栏 URL 不等于一次页面访问中的全部请求 URL。
 
-常见 URL：
+### 容易混淆的边界
 
-```text
-https://example.com:443/articles?id=42#comments
-\___/   \_________/ \_/ \________/ \______/ \______/
-scheme     host     port   path       query   fragment
-```
+- `#fragment` 通常只在客户端定位文档，不作为 HTTP 请求目标发送给服务器；
+- 查询参数可能影响服务端返回，但参数含义由服务端实现决定；
+- Origin 由 scheme、host、port 构成，用于浏览器安全判断，不等于完整 URL；
+- URL 编码处理特殊字符，不能把原始字符串拼接当作可靠的参数编码策略；
+- 地址栏导航与脚本 Fetch 可以访问不同路径、不同 Origin 或不同资源格式。
 
-- `scheme`：访问方式，例如 `https`；
-- `host`：目标主机名，例如 `example.com`；
-- `port`：端口，未写时通常使用协议默认端口；
-- `path`：资源路径；
-- `query`：发送给服务器的查询参数；
-- `fragment`：页面内部位置，通常不会随 HTTP 请求发送给服务器。
-
-## 一个最小例子
-
-```text
-https://example.com/search?q=obsidian
-```
-
-这里的 `q=obsidian` 是查询参数。服务器可以据此决定返回什么内容，但具体行为由服务器实现决定。
-
-## 怎么观察到它
-
-1. 在浏览器地址栏观察当前 URL。
-2. 打开 DevTools → Network。
-3. 选中一个请求，比较 Request URL 和地址栏 URL。
-4. 修改查询参数后重新访问，观察服务器返回是否变化。
-
-## 常见误区
-
-- URL 不是只有域名；协议、路径、查询参数都可能改变请求含义。
-- `#fragment` 通常用于客户端定位页面位置，不等于服务器收到的参数。
-- 地址栏 URL 和页面后续通过 Fetch 发出的 URL 可能不同。
-
-## 进阶入口
-
-- 相对 URL 如何根据 Base URL 解析；
-- URL 编码与特殊字符；
-- Origin 如何由 scheme、host、port 组成；
-- URL、同源策略与 CORS 的关系。
-
-## 与已有知识的关系
-
-- [[Browser]]：谁使用 URL 发起导航；
-- [[HTTP]]：URL 如何进入请求过程；
-- [[HTTP Request]]：请求中的目标 URL。
-
-## 我的实验
-
-- 待与第一次 Network 观察实验关联。
-
-## 我的实际使用
-
-- 待接入 Web-Lab。
-
-## 我的未解决问题
+### 当前待观察问题
 
 - [ ] 地址栏 URL 与 Network 中的请求 URL 为什么可能不同？
+- [ ] 相对 URL 如何根据当前页面解析成绝对 URL？
+- [ ] 哪些 URL 部分影响 Origin，哪些只影响资源定位？
 
+</details>
 
-## 关键术语
+## Reference
 
-| 术语 | 中文解释 | 关联作用 |
+<details>
+<summary>Reference：术语、关系与资料</summary>
+
+### 关键术语
+
+| 术语 | 精确定义 | 关联作用 |
 | --- | --- | --- |
-| URL | URL（Uniform Resource Locator，统一资源定位符）是描述“通过什么方式，到哪个位置，访问什么资源”的地址。 | 当前笔记的核心概念 |
-| URL | 描述通过什么协议访问哪个资源的统一地址。 | 本笔记需要与它区分或建立连接 |
-| HTTP | 客户端和服务端交换请求与响应的应用层协议。 | 本笔记需要与它区分或建立连接 |
-| Origin | 由 Scheme、Host、Port 构成、用于浏览器安全判断的来源。 | 本笔记需要与它区分或建立连接 |
-| 工程约束 | 地址解析、协议语义、浏览器运行时、编码和安全边界。 | 判断方案是否可靠 |
+| URL | 访问方案、目标位置和附加定位条件的统一地址表达。 | 本笔记的核心概念。 |
+| Scheme | URL 的访问方案，如 `http`、`https`。 | 影响协议处理和 Origin。 |
+| Host | URL 中的主机名或地址。 | 指向目标服务的网络名称。 |
+| Port | 目标服务使用的端口。 | 省略时通常采用协议默认端口。 |
+| Path | 主机上的资源路径。 | 参与服务器路由和资源定位。 |
+| Query | `?` 后的查询字符串。 | 通常随请求发送给服务器。 |
+| Fragment | `#` 后的文档内部定位信息。 | 通常由客户端处理，不发送给服务器。 |
+| Origin | 由 Scheme、Host、Port 构成的来源。 | 连接同源策略与 CORS。 |
 
-## 关系链
+### 关系链
 
-[[Browser]] → [[URL]] → [[HTTP]]；地址解析、协议语义、浏览器运行时、编码和安全边界。
+[[Browser]] → URL → [[HTTP Request]] → [[HTTP Response]]；URL 提供目标地址，HTTP 负责消息交换，服务器决定资源语义。
 
-## 当前掌握状态
+### 学习资料
+
+- [MDN URL](https://developer.mozilla.org/en-US/docs/Web/API/URL)：浏览器 URL 对象与解析接口。
+- [WHATWG URL Standard](https://url.spec.whatwg.org/)：URL 解析和序列化的规范定义。
+
+### 学习记录
 
 - 状态：seed
-- 证据：已建立基础笔记，尚未记录用户的实际观察。
+- 证据：已建立 URL 组成和请求边界，尚无用户的实际 Network 对照记录。
 - 下一步：在 DevTools 中比较文档请求和后续资源请求的 URL。
+
+</details>
