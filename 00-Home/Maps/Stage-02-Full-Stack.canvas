@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {"id":"question","type":"text","text":"问题：浏览器拿到数据后，如何进入完整应用系统？","x":0,"y":-140,"width":360,"height":80},
+    {"id":"frontend","type":"text","text":"Frontend\n页面与交互","x":0,"y":0,"width":200,"height":80},
+    {"id":"api","type":"file","file":"02-Concepts/backend/API.md","x":280,"y":0,"width":200,"height":80},
+    {"id":"backend","type":"file","file":"02-Concepts/backend/Backend.md","x":560,"y":0,"width":200,"height":80},
+    {"id":"route","type":"file","file":"02-Concepts/backend/Route.md","x":840,"y":0,"width":200,"height":80},
+    {"id":"database","type":"file","file":"02-Concepts/database/Database.md","x":1120,"y":0,"width":200,"height":80},
+    {"id":"json","type":"text","text":"JSON\n数据交换格式","x":1400,"y":0,"width":200,"height":80}
+  ],
+  "edges": [
+    {"id":"e1","fromNode":"question","toNode":"frontend","fromSide":"bottom","toSide":"top"},
+    {"id":"e2","fromNode":"frontend","toNode":"api","fromSide":"right","toSide":"left"},
+    {"id":"e3","fromNode":"api","toNode":"backend","fromSide":"right","toSide":"left"},
+    {"id":"e4","fromNode":"backend","toNode":"route","fromSide":"right","toSide":"left"},
+    {"id":"e5","fromNode":"route","toNode":"database","fromSide":"right","toSide":"left"},
+    {"id":"e6","fromNode":"database","toNode":"json","fromSide":"right","toSide":"left"}
+  ]
+}

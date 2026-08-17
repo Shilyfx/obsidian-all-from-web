@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {"id":"question","type":"text","text":"问题：什么时候可以不用浏览器，直接复现数据路径？","x":0,"y":-140,"width":390,"height":80},
+    {"id":"crawler","type":"file","file":"02-Concepts/crawler/Crawler.md","x":0,"y":0,"width":190,"height":80},
+    {"id":"client","type":"file","file":"02-Concepts/crawler/HTTP Client.md","x":260,"y":0,"width":200,"height":80},
+    {"id":"parser","type":"file","file":"02-Concepts/crawler/HTML Parser.md","x":530,"y":0,"width":200,"height":80},
+    {"id":"api","type":"text","text":"API Crawling\n后续接口","x":800,"y":0,"width":200,"height":80},
+    {"id":"boundary","type":"text","text":"Browser vs HTTP\n选择边界","x":1070,"y":0,"width":220,"height":80},
+    {"id":"pipeline","type":"text","text":"Data Pipeline\n结果处理","x":1370,"y":0,"width":200,"height":80}
+  ],
+  "edges": [
+    {"id":"e1","fromNode":"question","toNode":"crawler","fromSide":"bottom","toSide":"top"},
+    {"id":"e2","fromNode":"crawler","toNode":"client","fromSide":"right","toSide":"left"},
+    {"id":"e3","fromNode":"client","toNode":"parser","fromSide":"right","toSide":"left"},
+    {"id":"e4","fromNode":"parser","toNode":"api","fromSide":"right","toSide":"left"},
+    {"id":"e5","fromNode":"api","toNode":"boundary","fromSide":"right","toSide":"left"},
+    {"id":"e6","fromNode":"boundary","toNode":"pipeline","fromSide":"right","toSide":"left"}
+  ]
+}
