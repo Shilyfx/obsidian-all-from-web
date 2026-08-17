@@ -26,49 +26,31 @@ source_quality: mixed
 
 # HTTP Response
 
-## 一句话解释
+## Core
+
+### 一句话解释
 
 HTTP Response（HTTP 响应）是服务器针对客户端 Request 返回的一条消息，用来说明处理结果并提供数据或下一步指示。
 
-## 视觉摘要
+### 先回答一个问题：响应如何让客户端知道“发生了什么”？
 
 ```mermaid
 flowchart LR
-  A["Server"] --> B["Status Code"]
+  A["HTTP Response"] --> B["Status"]
   A --> C["Headers"]
-  A --> D["Body"]
+  A --> D["Body（可选）"]
 ```
 
-从 Server 看向三个结果部分：Status Code 说明处理结果，Headers 说明元数据，Body 承载 HTML、JSON 或其他内容。当前只需要区分 HTTP 层结果和业务层结果；缓存、重定向和流式响应以后再展开。
+`Status` 说明 HTTP 层处理结果；`Headers` 说明内容格式、缓存、Cookie 或重定向等元数据；`Body` 承载 HTML、JSON、图片、文本或其他数据。三者需要一起观察。
 
-## 它解决什么问题
-
-客户端不仅需要拿到数据，还需要知道请求是否成功、数据是什么格式、是否应该缓存、是否需要跳转或重新认证。Response 统一承载这些信息。
-
-## 它在系统中的位置
+### 最小闭环
 
 ```text
-Server
+Client Request
+→ Server / Application
 → HTTP Response
-→ [[HTTP]]
-→ [[Browser]] / Client
+→ Browser / Client 解析、渲染或保存
 ```
-
-## 核心机制
-
-一个响应通常包含：
-
-```text
-Status Code + Headers + Body（可选）
-```
-
-- Status Code：如 `200`、`301`、`400`、`401`、`403`、`404`、`500`；
-- Headers：描述响应格式、缓存、Cookie、重定向等信息；
-- Body：实际返回的 HTML、JSON、图片、文本或其他数据。
-
-状态码是线索，不是完整业务结论。判断 API 是否真正成功，还要看 Response Body 和业务字段。
-
-## 一个最小例子
 
 ```http
 HTTP/1.1 200 OK
@@ -77,65 +59,82 @@ Content-Type: application/json
 {"ok":true,"data":[]}
 ```
 
-这个响应的 HTTP 层状态是 200，Body 是 JSON；`ok` 字段则是应用层自己的约定。
+这里 HTTP 层状态是 200，Body 是 JSON；`ok` 字段则是应用层自己的约定，不能只看状态码判断业务结论。
 
-## 怎么观察到它
+### 最小观察
 
-1. 打开 DevTools → Network。
-2. 选择一个请求。
-3. 在 Headers 中查看 Status Code 和 Response Headers。
-4. 在 Preview 或 Response 中查看实际 Body。
-5. 比较状态码和 Body 是否表达同一个结论。
+在 Chrome DevTools → Network 选择一个请求，查看 Status Code、Response Headers 和 Response；再比较 Preview 中浏览器解析后的展示与原始 Body 的区别。
 
-## 常见误区
+## Later
 
-- `200` 不保证业务成功，`4xx/5xx` 也不等于所有问题都来自同一层。
-- Response Headers 不是服务器“返回的全部内容”，真正的数据可能在 Body 中。
-- 页面显示的文字可能是浏览器根据 HTML 或 JSON 二次处理后的结果，不一定等于原始 Response。
+<details>
+<summary>Later：状态分类、缓存、重定向与流式响应</summary>
 
-## 进阶入口
+### Response 在系统中的位置
 
-- 重定向链和最终响应；
-- `Set-Cookie` 与浏览器状态；
-- `Cache-Control`、ETag 和条件请求；
-- JSON API 的错误结构；
-- 流式响应与增量渲染。
+```text
+Server
+→ HTTP Response
+→ [[HTTP]]
+→ [[Browser]] / Client
+```
 
-## 与已有知识的关系
+一个响应通常包含：
 
-- [[HTTP]]：响应遵循的协议；
-- [[HTTP Request]]：响应对应的请求；
-- [[Browser]]：浏览器如何消费响应。
+| 部分 | 作用 | 例子 |
+| --- | --- | --- |
+| Status Code | 表示处理结果类别 | `200`、`301`、`400`、`401`、`403`、`404`、`500` |
+| Headers | 描述响应格式和处理指示 | `Content-Type`、`Cache-Control`、`Set-Cookie`、`Location` |
+| Body | 实际返回内容 | HTML、JSON、图片、文本、流 |
 
-## 我的实验
+### HTTP 层与业务层
 
-- 待执行一次成功响应、一次错误响应的对比观察。
+`200` 只说明 HTTP 层返回了成功状态，Body 仍可能包含 `ok: false`、错误码或空数据；`4xx/5xx` 也需要结合 Response Body、服务器日志和请求条件分类。观察 API 时要同时记录 Status、Content-Type、Body 和最终 URL。
 
-## 我的实际使用
+### 其他响应行为
 
-- 待接入 Web-Lab 的 API 返回处理。
+- 重定向会产生新的请求，最终响应不一定是第一次响应；
+- `Set-Cookie`、缓存字段、ETag 和条件请求会影响浏览器后续状态；
+- `Content-Encoding`、分块传输和流式响应会影响客户端读取过程；
+- 页面显示文字可能是浏览器根据 HTML 或 JSON 二次处理后的结果，不一定等于原始 Body；
+- Fetch API 得到 `Response` 对象后，还需要显式读取 `json()`、`text()` 或其他 Body 方法。
 
-## 我的未解决问题
+### 当前待观察问题
 
 - [ ] 如何区分 HTTP 层错误和业务层错误？
 - [ ] 为什么浏览器最终显示的内容可能和 Response Body 不同？
+- [ ] 重定向发生时，Network 中哪一条是最终响应？
 
+</details>
 
-## 关键术语
+## Reference
 
-| 术语 | 中文解释 | 关联作用 |
+<details>
+<summary>Reference：术语、关系与资料</summary>
+
+### 关键术语
+
+| 术语 | 精确定义 | 关联作用 |
 | --- | --- | --- |
-| HTTP Response | HTTP Response（HTTP 响应）是服务器针对客户端 Request 返回的一条消息，用来说明处理结果并提供数据或下一步指示。 | 当前笔记的核心概念 |
-| URL | 描述访问方案、目标主机、路径、查询和片段的资源地址。 | 本笔记需要与它区分或建立连接 |
-| HTTP Request | 客户端发送给服务端的请求消息。 | 本笔记需要与它区分或建立连接 |
-| 工程约束 | 协议语义、连接生命周期、编码、缓存、代理和失败分类。 | 判断方案是否可靠 |
+| Status Code | 表示响应处理结果类别的数字。 | 是 HTTP 层判断的第一层线索。 |
+| Response Header | 响应中的元数据字段。 | 说明格式、缓存、Cookie、重定向等处理信息。 |
+| Body | Response 携带的可选内容。 | 是 HTML、JSON、文件或流的实际载体。 |
+| Content-Type | 描述 Body 媒体类型的响应字段。 | 帮助客户端决定解析方式。 |
+| Business Result | 应用层在 Body 或业务字段中表达的结果。 | 不能用 HTTP 状态码单独替代。 |
 
-## 关系链
+### 关系链
 
-[[HTTP Request]] → [[HTTP Response]]；[[HTTP]] 提供请求—响应消息的协议语义。
+[[HTTP Request]] → HTTP Response → [[HTML]] / JSON / Resource Body；[[Fetch API]] 将响应暴露为 Response 对象，[[Browser]] 再决定解析、渲染或继续请求。
 
-## 当前掌握状态
+### 学习资料
+
+- [MDN HTTP messages](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages)：响应结构、状态码、Headers 和 Body。
+- [MDN HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)：状态码分类和语义。
+
+### 学习记录
 
 - 状态：seed
-- 证据：已建立基础笔记，尚未记录用户实际观察结果。
-- 下一步：观察状态码、Headers 和 Body 的对应关系。
+- 证据：已建立 Status、Headers、Body 的边界，尚无用户对成功/错误响应的对比记录。
+- 下一步：观察一条成功响应和一条错误响应，并分别解释 HTTP 层与业务层结果。
+
+</details>
