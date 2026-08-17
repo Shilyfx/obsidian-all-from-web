@@ -4,14 +4,23 @@ domain: network
 status: seed
 level: 2
 created: 2026-08-17
-updated: 2026-08-17
+updated: 2026-08-18
 aliases:
   - HTTP 响应
 tags: []
+track: web-foundation
+stage: 1
+learning_state: current
+primary_parent: "[[HTTP Request]]"
+prerequisites:
+  - "[[HTTP Request]]"
+next:
+  - "[[HTML]]"
 related:
   - "[[HTTP]]"
-  - "[[HTTP Request]]"
   - "[[Browser]]"
+  - "[[Fetch API]]"
+  - "[[HTTP Caching]]"
 source_quality: mixed
 ---
 
@@ -20,6 +29,17 @@ source_quality: mixed
 ## 一句话解释
 
 HTTP Response（HTTP 响应）是服务器针对客户端 Request 返回的一条消息，用来说明处理结果并提供数据或下一步指示。
+
+## 视觉摘要
+
+```mermaid
+flowchart LR
+  A["Server"] --> B["Status Code"]
+  A --> C["Headers"]
+  A --> D["Body"]
+```
+
+从 Server 看向三个结果部分：Status Code 说明处理结果，Headers 说明元数据，Body 承载 HTML、JSON 或其他内容。当前只需要区分 HTTP 层结果和业务层结果；缓存、重定向和流式响应以后再展开。
 
 ## 它解决什么问题
 

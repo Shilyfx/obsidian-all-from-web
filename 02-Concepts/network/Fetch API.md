@@ -9,16 +9,21 @@ aliases:
   - Fetch
   - Fetch API
 tags: []
+track: web-foundation
+stage: 1
+learning_state: current
+primary_parent: "[[JavaScript Runtime]]"
+prerequisites:
+  - "[[JavaScript Runtime]]"
+  - "[[HTTP Response]]"
+next:
+  - "JSON"
 related:
   - "[[JavaScript Runtime]]"
   - "[[HTTP Request]]"
   - "[[HTTP Response]]"
-  - "[[HTTP Headers]]"
   - "[[CORS]]"
-  - "[[Cookie]]"
   - "[[Browser]]"
-  - "[[Chrome DevTools]]"
-  - "[[Browser Automation]]"
 source_quality: high
 ---
 
@@ -29,6 +34,19 @@ source_quality: high
 Fetch API 是浏览器提供给 JavaScript 的网络编程接口，用来构造请求、发送资源请求、接收响应，并以 Promise 和流的方式处理响应数据。
 
 它不是一种数据格式，也不是 HTTP 协议本身；它是 JavaScript 调用浏览器网络能力的一层 Web API。
+
+## 视觉摘要
+
+```mermaid
+flowchart LR
+  A["JavaScript"] --> B["Fetch API"]
+  B --> C["HTTP Request"]
+  C --> D["HTTP Response"]
+  D --> E["Response Body"]
+  E --> F["JSON / DOM / State"]
+```
+
+从 JavaScript 调用 `fetch()` 开始，浏览器生成 HTTP Request，接收 HTTP Response，再由脚本读取 Body。当前只需要理解这条数据流；CORS、凭据、流和取消属于下一层边界。
 
 ## Fetch API、HTTP 和 Fetch/XHR 的层次
 
@@ -55,22 +73,6 @@ JavaScript Runtime
 → Response object
 → json() / text() / blob() / stream
 → DOM、页面状态或 Data Pipeline
-```
-
-```mermaid
-flowchart LR
-  A["JavaScript 代码<br/>fetch(url, options)"] --> B["Fetch API"]
-  B --> C["Request object<br/>URL / Method / Headers / Body"]
-  C --> D["Browser Network Stack"]
-  D --> E["HTTP Request"]
-  E --> F["Server"]
-  F --> G["HTTP Response<br/>Status / Headers / Body"]
-  G --> H["Response object"]
-  H --> I["Promise fulfilled<br/>response.ok / status"]
-  H --> J["Body consumption<br/>json() / text() / blob() / stream"]
-  I --> K["DOM / Page State / Data Pipeline"]
-  J --> K
-  B -.-> L["CORS / Credentials / Cache / Redirect / Abort"]
 ```
 
 图中有两个边界：

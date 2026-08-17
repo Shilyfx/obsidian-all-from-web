@@ -18,7 +18,9 @@ source_quality: mixed
 
 # Web-Terms
 
-> 这里集中解释学习路线中反复出现的专业术语。术语本身如果有独立机制，就跳转到对应 Concept；只有作为组成部分或实现细节时，才在这里给出定义并链接到上游和下游。
+> **Reference / Glossary：这是查阅型术语表，不代表学习顺序，不建议从头阅读。** 学习入口请从 [[Start-Here]] 开始，学习顺序请看 [[Learning-Path]]。
+
+这里集中解释学习路线中反复出现的专业术语。术语本身如果有独立机制，就跳转到对应 Concept；只有作为组成部分或实现细节时，才在这里给出定义并链接到上游和下游。
 
 ## 关系图
 
@@ -46,6 +48,7 @@ flowchart TD
 | [[HTTP Response]] | 服务器返回的响应消息，包含 Status、Headers 和可选 Body。 | 进入 [[HTML Parser]]、浏览器渲染或 API 解码。 |
 | `Header` | 描述请求或响应元数据的键值字段，例如 Content-Type、Cache-Control、Cookie。 | 由 [[HTTP Headers]] 统一解释，并影响缓存、认证、CORS 等行为。 |
 | `Body` | 请求或响应承载的实际内容，例如 HTML、JSON、图片或事件流。 | 是解析器、Data Pipeline 和浏览器渲染的主要输入。 |
+| `JSON` | 一种以对象、数组、字符串、数字、布尔值和 null 表示结构化数据的文本交换格式。 | 常见于 Fetch/API Response，也常作为 [[Data Pipeline]] 的输入。 |
 | `Status Code` | 表示 HTTP 处理结果类别和具体状态的数字，例如 2xx、4xx、5xx。 | 用于初步判断成功、客户端错误、服务器错误和重试边界。 |
 | [[HTTPS]] | 在 HTTP 之下增加 TLS 保护的通信方式，提供加密、完整性和服务器身份验证。 | 保护传输链路，但不自动保证业务授权正确。 |
 | [[HTTP Caching]] | 根据缓存策略复用已有响应，减少重复传输和服务器处理。 | 会改变爬虫和浏览器看到的请求时机、状态码和数据新鲜度。 |

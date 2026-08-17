@@ -4,18 +4,21 @@ domain: browser
 status: seed
 level: 2
 created: 2026-08-17
-updated: 2026-08-17
+updated: 2026-08-18
 aliases: []
 tags: []
+track: web-foundation
+stage: 1
+learning_state: current
+primary_parent: null
+prerequisites: []
+next:
+  - "[[URL]]"
 related:
   - "[[URL]]"
   - "[[HTTP]]"
-  - "[[HTTP Request]]"
-  - "[[HTTP Response]]"
-  - "[[Chromium Architecture]]"
-  - "[[Chrome Rendering Pipeline]]"
-  - "[[Chrome Site Isolation]]"
-  - "[[Chrome DevTools Protocol]]"
+  - "[[DOM]]"
+  - "[[Chrome DevTools]]"
 source_quality: mixed
 ---
 
@@ -24,6 +27,18 @@ source_quality: mixed
 ## 一句话解释
 
 Browser（浏览器）是运行在用户设备上的 Web 客户端：它读取 URL，通过网络获取资源，再把 HTML、CSS 和 JavaScript 处理成可以交互的页面。
+
+## 视觉摘要
+
+```mermaid
+flowchart LR
+  A["URL"] --> B["HTTP Request"]
+  B --> C["HTTP Response"]
+  C --> D["HTML"]
+  D --> E["可交互页面"]
+```
+
+从 URL 开始看，箭头表示浏览器逐步获取并处理页面。当前只需要记住浏览器同时承担“网络客户端”和“页面运行环境”两个角色；Renderer、Network Service 和 Site Isolation 暂时放到后续阶段。
 
 ## 它解决什么问题
 

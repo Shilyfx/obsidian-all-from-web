@@ -1,0 +1,23 @@
+{
+  "nodes": [
+    {"id":"app","type":"text","text":"Application System","x":0,"y":0,"width":220,"height":80},
+    {"id":"web","type":"text","text":"Web","x":300,"y":0,"width":180,"height":80},
+    {"id":"browser","type":"text","text":"Browser","x":600,"y":-140,"width":180,"height":80},
+    {"id":"http","type":"text","text":"HTTP","x":600,"y":0,"width":180,"height":80},
+    {"id":"server","type":"text","text":"Server","x":900,"y":0,"width":180,"height":80},
+    {"id":"frontend","type":"text","text":"Frontend","x":600,"y":140,"width":180,"height":80},
+    {"id":"backend","type":"text","text":"Backend","x":900,"y":140,"width":180,"height":80},
+    {"id":"database","type":"text","text":"Database","x":1200,"y":140,"width":180,"height":80},
+    {"id":"branches","type":"text","text":"Crawler / Automation / Extension","x":900,"y":-160,"width":280,"height":80}
+  ],
+  "edges": [
+    {"id":"e1","fromNode":"app","toNode":"web","fromSide":"right","toSide":"left"},
+    {"id":"e2","fromNode":"web","toNode":"browser","fromSide":"right","toSide":"left"},
+    {"id":"e3","fromNode":"web","toNode":"http","fromSide":"right","toSide":"left"},
+    {"id":"e4","fromNode":"http","toNode":"server","fromSide":"right","toSide":"left"},
+    {"id":"e5","fromNode":"browser","toNode":"frontend","fromSide":"bottom","toSide":"top"},
+    {"id":"e6","fromNode":"server","toNode":"backend","fromSide":"bottom","toSide":"top"},
+    {"id":"e7","fromNode":"backend","toNode":"database","fromSide":"right","toSide":"left"},
+    {"id":"e8","fromNode":"browser","toNode":"branches","fromSide":"right","toSide":"left"}
+  ]
+}

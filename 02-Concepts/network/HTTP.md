@@ -4,14 +4,23 @@ domain: network
 status: seed
 level: 2
 created: 2026-08-17
-updated: 2026-08-17
+updated: 2026-08-18
 aliases: []
 tags: []
+track: web-foundation
+stage: 1
+learning_state: current
+primary_parent: "[[URL]]"
+prerequisites:
+  - "[[Browser]]"
+  - "[[URL]]"
+next:
+  - "[[HTTP Request]]"
 related:
   - "[[Browser]]"
   - "[[URL]]"
-  - "[[HTTP Request]]"
   - "[[HTTP Response]]"
+  - "[[HTTPS]]"
 source_quality: mixed
 ---
 
@@ -20,6 +29,18 @@ source_quality: mixed
 ## 一句话解释
 
 HTTP（Hypertext Transfer Protocol）是客户端和服务器交换 Web 资源与数据时使用的应用层协议。
+
+## 视觉摘要
+
+```mermaid
+sequenceDiagram
+  participant C as Client
+  participant S as Server
+  C->>S: HTTP Request
+  S-->>C: HTTP Response
+```
+
+从 Client 发出 Request 开始，Server 返回 Response。当前只需要理解请求—响应消息边界；DNS、TLS、HTTP/2 和 HTTP/3 暂时不放进主线。
 
 ## 它解决什么问题
 

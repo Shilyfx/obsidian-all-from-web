@@ -4,15 +4,23 @@ domain: network
 status: seed
 level: 2
 created: 2026-08-17
-updated: 2026-08-17
+updated: 2026-08-18
 aliases:
   - HTTP 请求
 tags: []
+track: web-foundation
+stage: 1
+learning_state: current
+primary_parent: "[[HTTP]]"
+prerequisites:
+  - "[[URL]]"
+next:
+  - "[[HTTP Response]]"
 related:
   - "[[HTTP]]"
-  - "[[URL]]"
-  - "[[HTTP Response]]"
   - "[[Browser]]"
+  - "[[HTTP Headers]]"
+  - "[[Fetch API]]"
 source_quality: mixed
 ---
 
@@ -21,6 +29,17 @@ source_quality: mixed
 ## 一句话解释
 
 HTTP Request（HTTP 请求）是客户端发给服务器的一条消息，用来表达“我要访问什么资源”以及“我附带了什么信息”。
+
+## 视觉摘要
+
+```mermaid
+sequenceDiagram
+  participant C as Client
+  participant S as Server
+  C->>S: Method + URL + Headers + Body
+```
+
+从 Client 发出的这一条消息开始看，箭头表示请求发送到 Server。当前只需要掌握 Method、URL、Headers、Body 四个组成部分；响应内容放到下一篇 [[HTTP Response]]。
 
 ## 它解决什么问题
 

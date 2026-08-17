@@ -4,17 +4,23 @@ domain: frontend
 status: seed
 level: 2
 created: 2026-08-17
-updated: 2026-08-17
+updated: 2026-08-18
 aliases: []
 tags: []
+track: web-foundation
+stage: 1
+learning_state: current
+primary_parent: "[[HTML]]"
+prerequisites:
+  - "[[HTML]]"
+next:
+  - "[[JavaScript Runtime]]"
 related:
   - "[[HTML]]"
   - "[[Browser]]"
   - "[[JavaScript Runtime]]"
-  - "[[Chrome DevTools]]"
   - "[[Chrome Rendering Pipeline]]"
-  - "[[Browser Automation]]"
-  - "[[HTML Parser]]"
+  - "[[Chrome DevTools]]"
 source_quality: mixed
 ---
 
@@ -25,6 +31,18 @@ source_quality: mixed
 DOM（Document Object Model，文档对象模型）是 Web 文档的标准化对象模型和编程接口。浏览器把 HTML 文本解析成由 `Document`、`Element`、`Text` 等节点组成的运行时树，JavaScript 通过这套接口读取、修改结构，并监听事件。
 
 DOM 不只是“HTML 的树形副本”：它还规定了节点对象之间的关系、属性与方法、事件传播以及文档变化的观察方式。
+
+## 视觉摘要
+
+```mermaid
+flowchart LR
+  A["HTML 文本"] --> B["HTML Parser"]
+  B --> C["DOM Tree"]
+  C --> D["JavaScript / DevTools"]
+  D --> E["页面更新"]
+```
+
+从 HTML 文本开始，解析器创建运行时 DOM，脚本和 DevTools 再读取或修改它。当前只需要记住 DOM 是运行时对象，不是服务器原始 HTML；CSSOM、Render Tree 和 Layout 暂时只作为后续关联。
 
 ## 它在系统中的位置
 
