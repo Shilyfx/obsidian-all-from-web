@@ -21,46 +21,55 @@ related:
 
 ## 当前主概念
 
-**[[Fetch API]]**
+**[[Browser]]**
 
-当前只需要把它理解为：JavaScript 调用浏览器网络能力的接口。它会产生 HTTP Request，得到 HTTP Response，再由 `json()`、`text()` 或流读取 Body。
+当前只需要把它理解为：Browser 是 Web 客户端，也是页面运行环境。它可以根据 URL 请求资源，处理 HTML、CSS 和 JavaScript，并提供可交互页面。
 
 ## 学习位置
 
 ```text
-Browser → URL → HTTP → Request / Response → HTML / DOM → JavaScript → ★ Fetch API
+★ Browser → URL → HTTP → Request / Response → HTML / DOM → JavaScript → Fetch API → JSON
 ```
 
 图中 ★ 是当前焦点，不是掌握状态。其他阶段和完整关系请回到 [[Learning-Path]] 或 [[Web-MOC]]。
 
 ## 当前只需要掌握
 
-- Fetch API 不是数据类型，而是 JavaScript Web API；
-- `Fetch/XHR` 是 DevTools 分类，包含 Fetch API 和 XMLHttpRequest；
-- `fetch()` 返回 Promise，fulfilled 不代表 HTTP 或业务成功；
-- `Request`、`Response` 和 HTTP 线路消息属于不同层次；
-- Response Body 需要显式用 `json()`、`text()`、`blob()` 或流读取。
+- Browser 是 Web Client；
+- Browser 可以根据 URL 发起资源请求；
+- Browser 会处理 HTML、CSS 和 JavaScript；
+- Browser 提供可交互的页面环境；
+- Browser ≠ 网页 ≠ 服务器。
 
 ## 暂时不用学
 
-- Chromium 多进程和 Site Isolation；
-- CDP Domain、Target 和低层事件；
-- HTTP/2 Frame、HPACK、HTTP/3；
-- WebSocket、SSE 和复杂实时协议；
-- Distributed Crawler、Queue、Observability；
-- Playwright 高级并发和浏览器指纹。
+- Chromium Architecture；
+- Renderer Process；
+- Site Isolation；
+- Chrome DevTools Protocol（CDP）；
+- Fetch/XHR；
+- CORS；
+- Playwright；
+- Crawler Architecture；
+- HTTP/2、HTTP/3、WebSocket、SSE、Queue、Observability。
 
 ## 今日实验
 
-在 Chrome DevTools → Network 中：
+只做一次基础观察：
 
-1. 找到一次 `Document` 请求；
-2. 找到一次 `fetch` 或 `xhr` 请求；
-3. 对比 Initiator、Method、Status、Headers 和 Response；
-4. 在 Console 中确认响应是否最终影响 DOM。
+1. 打开一个普通网页；
+2. 打开 Chrome DevTools；
+3. 进入 Network；
+4. 刷新页面；
+5. 找到 `Document` 请求；
+6. 观察 Request URL、Method、Status、Response；
+7. 进入 Elements；
+8. 找到页面上的可见文本；
+9. 观察这段文本是否出现在 DOM 中；
+10. 暂时不分析 Fetch/XHR。
 
 实验结果留给用户实际执行后补充，Agent 不代填。
 
 ## 唯一主下一步
 
-`JSON`：先理解 Fetch Response 如何变成结构化数据，再进入 Stage 2 的 [[API]]。
+[[URL]]：先理解 Browser 如何根据 URL 请求资源，再进入 HTTP。

@@ -32,13 +32,23 @@ Browser（浏览器）是运行在用户设备上的 Web 客户端：它读取 U
 
 ```mermaid
 flowchart LR
-  A["URL"] --> B["HTTP Request"]
-  B --> C["HTTP Response"]
-  C --> D["HTML"]
-  D --> E["可交互页面"]
+  A["Browser"] --> B["Web Client\n根据 URL 请求资源"]
+  A --> C["Page Runtime\n处理 HTML / CSS / JS 并提供交互"]
 ```
 
-从 URL 开始看，箭头表示浏览器逐步获取并处理页面。当前只需要记住浏览器同时承担“网络客户端”和“页面运行环境”两个角色；Renderer、Network Service 和 Site Isolation 暂时放到后续阶段。
+从 Browser 开始看，两个分支表示它的两个基本角色，而不是两个独立产品。当前只需要记住：它能根据 URL 请求资源，也能把 HTML、CSS 和 JavaScript 组织成可交互页面。更深的浏览器内部架构暂时放到后续阶段。
+
+## 当前学习位置
+
+**Stage 1 — Web Foundation：★ Browser**
+
+### 当前只需要记住
+
+- Browser 是 Web Client；
+- Browser 可以根据 URL 发起资源请求；
+- Browser 会处理 HTML、CSS 和 JavaScript；
+- Browser 提供可交互的页面环境；
+- Browser ≠ 网页 ≠ 服务器。
 
 ## 它解决什么问题
 

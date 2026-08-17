@@ -1,19 +1,17 @@
 {
   "nodes": [
-    {"id":"browser","type":"text","text":"Browser","x":0,"y":0,"width":180,"height":80},
-    {"id":"url","type":"text","text":"URL","x":260,"y":0,"width":180,"height":80},
+    {"id":"browser","type":"text","text":"★ Browser\n当前焦点","x":0,"y":0,"width":200,"height":80},
+    {"id":"url","type":"text","text":"URL\n唯一下一步","x":280,"y":0,"width":200,"height":80},
     {"id":"http","type":"text","text":"HTTP","x":520,"y":0,"width":180,"height":80},
     {"id":"messages","type":"text","text":"Request / Response","x":780,"y":0,"width":220,"height":80},
     {"id":"document","type":"text","text":"HTML / DOM","x":1080,"y":0,"width":200,"height":80},
-    {"id":"js","type":"text","text":"JavaScript","x":1360,"y":0,"width":200,"height":80},
-    {"id":"fetch","type":"text","text":"Fetch API\n★ 当前焦点","x":1640,"y":0,"width":220,"height":80}
+    {"id":"js","type":"text","text":"JavaScript → Fetch → JSON\n后续","x":1360,"y":0,"width":280,"height":80}
   ],
   "edges": [
     {"id":"e1","fromNode":"browser","toNode":"url","fromSide":"right","toSide":"left"},
     {"id":"e2","fromNode":"url","toNode":"http","fromSide":"right","toSide":"left"},
     {"id":"e3","fromNode":"http","toNode":"messages","fromSide":"right","toSide":"left"},
     {"id":"e4","fromNode":"messages","toNode":"document","fromSide":"right","toSide":"left"},
-    {"id":"e5","fromNode":"document","toNode":"js","fromSide":"right","toSide":"left"},
-    {"id":"e6","fromNode":"js","toNode":"fetch","fromSide":"right","toSide":"left"}
+    {"id":"e5","fromNode":"document","toNode":"js","fromSide":"right","toSide":"left"}
   ]
 }

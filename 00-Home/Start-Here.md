@@ -20,31 +20,28 @@ related:
 
 **Stage 1 — Web Foundation**
 
-当前焦点：**[[Fetch API]]**。这表示当前教学窗口正在解释 Fetch API，不代表用户已经完成实验或掌握该概念。
+当前焦点：**[[Browser]]**。这表示当前教学窗口只解释 Browser 在 Web 应用中的角色，不代表用户已经完成实验或掌握该概念。
 
 ```mermaid
 flowchart LR
   A["Browser"] --> B["URL"]
-  B --> C["HTTP"]
-  C --> D["Request / Response"]
-  D --> E["HTML / DOM"]
-  E --> F["JavaScript"]
-  F --> G["Fetch API"]
+  B --> C["HTTP Request / Response"]
+  C --> D["HTML / 可交互页面"]
 ```
 
-从 Browser 沿箭头向右看，这是当前阶段的主线，不是完整知识图谱。当前只需要把 Fetch API 放回 JavaScript、HTTP Request 和 HTTP Response 之间。
+从 Browser 沿箭头向右看，这是当前阶段的主线，不是完整知识图谱。当前只需要记住 Browser 既是 Web 客户端，也是页面运行环境。
 
 ## 上一步与下一步
 
-- 上一步：[[JavaScript Runtime]] → [[HTTP Response]]
-- 当前：[[Fetch API]]
-- 下一步：`JSON`（目前作为术语学习，不单独扩张 Concept）
+- 上一步：无，本轮从 Browser 开始
+- 当前：[[Browser]]
+- 下一步：[[URL]]
 
 ## 今天最适合做什么
 
 1. 打开 [[Current-Stage]]，只阅读当前焦点和“暂时不用学”。
-2. 在 Chrome DevTools → Network 中观察一次 `fetch` 和一次 `xhr`。
-3. 比较 Request、Response、`Content-Type` 和最终 DOM；本实验尚未执行，不预填结果。
+2. 打开一个普通网页和 Chrome DevTools。
+3. 在 Network 中刷新页面，找到 `Document`，再在 Elements 中找到一个可见文本；本实验尚未执行，不预填结果。
 
 预计：15～20 分钟。
 

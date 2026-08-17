@@ -4,10 +4,17 @@ domain: web
 status: seed
 level: 2
 created: 2026-08-17
-updated: 2026-08-17
+updated: 2026-08-18
 aliases:
   - 统一资源定位符
 tags: []
+track: web-foundation
+stage: 1
+learning_state: next
+primary_parent: "[[Browser]]"
+prerequisites: []
+next:
+  - "[[HTTP]]"
 related:
   - "[[Browser]]"
   - "[[HTTP]]"

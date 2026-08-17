@@ -110,6 +110,22 @@ learning_state: current | next | later | parked | reference
 
 未完成迁移的旧 Concept 不得自动当作 `understood` 或 `verified`。未添加 `learning_state` 的旧节点，在逐篇迁移前由 Home 层隐藏，不修改其真实 `status`。
 
+### 5.1 笔记存在不等于用户已学会
+
+- 文件存在、正文完整、建立了双链或出现在 Graph 中，都不能作为用户已经学习的证据；
+- `status` 默认从 `seed` 开始。只有用户明确说“学会/理解了”、用自己的话解释、返回真实实验结果，或提供项目中的实际使用证据，才允许提升；
+- Agent 不得因为路径推进、笔记补全、实验创建或用户提出追问而自动提升状态；
+- 没有证据时，必须保留 `seed`，并在笔记中写明“尚无用户掌握证据”；
+- 用户未明确完成当前节点时，不得自动追赶或批量把后续节点改成 `understood`、`verified`、`applied` 或 `solid`。
+
+### 5.2 主线唯一性与推进条件
+
+- 同一 `track` 在同一学习窗口最多 1 个 `learning_state: current`；
+- 同一 `track` 的主线最多 1 个 `learning_state: next`；旁支不得使用 `next` 冒充主线；
+- 当前节点只有在用户完成最小解释或实验，并提供可核验反馈后，才允许讨论是否推进；
+- Browser 的最小推进证据是：用户能用自己的话说明 Browser 的两个角色，并完成基础 Browser + DevTools 观察；
+- 在证据返回前，只维护当前节点和唯一下一步，不预先教学或批量补齐后续节点。
+
 ## 6. Concept 主路径 Properties
 
 新增或主动整改的 Concept 使用：
@@ -134,6 +150,7 @@ related:
 - `prerequisites`：最多 2 个；
 - `next`：默认 1 个，最多 2 个；
 - `related`：推荐 3～5 个；
+- 同一 `track` 的 `current` 总数最多 1，`next` 总数最多 1；
 - 正文自然链接不需要全部复制进 `related`；
 - `primary_parent`、`prerequisites`、`next` 表示学习关系，`related` 只表示辅助关联。
 
@@ -153,6 +170,8 @@ HTML / DOM / JavaScript / Chrome DevTools / Fetch API / JSON
 高级节点默认 `parked` 或 `reference`：Chromium Architecture、Chrome Rendering Pipeline 深入、Chrome Site Isolation、Chrome DevTools Protocol、HTTP/2、HTTP/3、WebSocket、SSE、Crawler Architecture、Distributed Crawler、Queue、Observability。
 
 “隐藏”不等于删除，也不等于否认它们的重要性。
+
+Stage 1 的第一层只使用 `Browser` 的最小模型。`JSON` 是后续数据格式，不单独创建 Concept；`Fetch API` 即使已有完整笔记，也必须等主线推进后再进入 `current`。
 
 ## 8. Visual First
 
@@ -211,6 +230,14 @@ URL → Request → Response → HTML → Page
 
 Renderer Process、Network Service、Compositor、Site Isolation 和 CDP 放到后续阶段。
 
+### Core / Later / Reference 分层
+
+- `Core`：第一次学习必须理解的最小模型，目标是回答一个主问题；
+- `Later`：与当前节点有关但需要前置知识的机制、边界和工程细节，默认折叠；
+- `Reference`：术语表、规范、资料和查阅关系，默认折叠，不作为当前学习任务；
+- 第一次教学的 Core 控制在约 300～800 个中文字符；超出部分移入 Later 或 Reference；
+- 不得为了填满笔记、增加 Graph 节点或追求“完整”而把 Later/Reference 提前暴露。
+
 ## 10. 30 秒规则
 
 每次修改核心 Concept 后检查：第一次打开的人能否在 30 秒内通过标题、一句话解释、视觉摘要和关键结论回答：
@@ -237,6 +264,8 @@ Renderer Process、Network Service、Compositor、Site Isolation 和 CDP 放到�
 10. 唯一主下一步。
 
 延伸阅读最多 2 条，必须置于次要位置。
+
+每次正式学习只保留一个主问题和一个主下一步。主问题必须能在当前 Core 内回答，主下一步必须是当前主线的唯一 `next`，不得同时布置 Fetch/XHR、CORS、爬虫或浏览器自动化等旁支任务。
 
 ## 12. 文件修改规则
 
@@ -291,10 +320,9 @@ Concept → Experiment / Problem / Project
 ```text
 [[Start-Here]]
 → [[Current-Stage]]
-→ [[Fetch API]]
-→ JSON
-→ [[API]]
+→ [[Browser]]
+→ [[URL]]
+→ [[HTTP]]
 ```
 
 后续每次教学都必须告诉用户当前位置和唯一主下一步；每次结构性修改都必须继续维护“路径清晰、视觉优先、复杂度隐藏”。
-

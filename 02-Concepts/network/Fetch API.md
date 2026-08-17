@@ -1,7 +1,7 @@
 ---
 type: concept
 domain: network
-status: active
+status: seed
 level: 3
 created: 2026-08-17
 updated: 2026-08-18
@@ -11,7 +11,7 @@ aliases:
 tags: []
 track: web-foundation
 stage: 1
-learning_state: current
+learning_state: later
 primary_parent: "[[JavaScript Runtime]]"
 prerequisites:
   - "[[JavaScript Runtime]]"
@@ -39,14 +39,31 @@ Fetch API 是浏览器提供给 JavaScript 的网络编程接口，用来构造�
 
 ```mermaid
 flowchart LR
-  A["JavaScript"] --> B["Fetch API"]
-  B --> C["HTTP Request"]
-  C --> D["HTTP Response"]
-  D --> E["Response Body"]
-  E --> F["JSON / DOM / State"]
+  A["JavaScript\nfetch()"] --> B["HTTP Request"]
+  B --> C["HTTP Response"]
+  C --> D["Response Body"]
+  D --> E["json() / text()"]
 ```
 
 从 JavaScript 调用 `fetch()` 开始，浏览器生成 HTTP Request，接收 HTTP Response，再由脚本读取 Body。当前只需要理解这条数据流；CORS、凭据、流和取消属于下一层边界。
+
+## Core：第一次学习只看这里
+
+```text
+JavaScript 调用 fetch()
+→ HTTP Request
+→ HTTP Response
+→ Response Body
+→ json() / text()
+```
+
+`fetch()` 返回的 Promise fulfilled，只表示请求得到了可交付给脚本处理的响应对象；它不自动代表 HTTP 状态是 2xx，也不代表业务操作成功。
+
+> [!note]- Later：本阶段以后再学
+> 下面的内容保留用于后续学习和查阅；当前不要从这里继续扩展。
+
+<details>
+<summary>Later：Fetch API 的边界、配置、安全和工程细节</summary>
 
 ## Fetch API、HTTP 和 Fetch/XHR 的层次
 
@@ -280,6 +297,14 @@ xhr.send();
 - 浏览器里的 Fetch 请求和 Python/Node HTTP Client 的请求不天然等价，Cookie、Headers、CORS、代理、TLS 和签名状态都可能不同；
 - 取消 Fetch 不等于撤销服务器已经执行的副作用操作。
 
+</details>
+
+> [!info]- Reference：以后查阅
+> 术语表、关系链和资料用于回查，不属于当前第一次学习内容。
+
+<details>
+<summary>Reference：术语、关系链和资料</summary>
+
 ## 关键术语
 
 | 术语 | 精确定义 | 在本笔记中的作用 |
@@ -312,6 +337,8 @@ xhr.send();
 
 ## 当前掌握状态
 
-- 状态：active
-- 证据：已建立 Fetch API、HTTP 消息、Response Body、CORS 和 DevTools 分类之间的边界。
-- 下一步：在 Chrome DevTools 中对同一页面分别观察 Document、`fetch`、`xhr` 和最终 DOM，并尝试把一个可复现的 Fetch 请求迁移到 [[HTTP Client]]。
+- 状态：seed
+- 证据：当前没有用户实验或用户用自己的话解释 Fetch API 的证据。
+- 位置：later；完成 Browser 和 URL 后，再回到上面的 Core 内容。
+
+</details>

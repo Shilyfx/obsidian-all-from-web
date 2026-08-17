@@ -18,7 +18,7 @@ related:
 Browser → URL → HTTP → HTTP Request → HTTP Response → HTML → DOM → JavaScript → Fetch API → JSON
 ```
 
-当前焦点：[[Fetch API]]
+当前焦点：[[Browser]]
 
 当前阶段只要求能解释：浏览器如何发出请求、收到响应、获得 HTML/JSON，并由 JavaScript 或 DOM 继续处理。
 

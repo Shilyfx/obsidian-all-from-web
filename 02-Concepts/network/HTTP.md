@@ -9,7 +9,7 @@ aliases: []
 tags: []
 track: web-foundation
 stage: 1
-learning_state: current
+learning_state: later
 primary_parent: "[[URL]]"
 prerequisites:
   - "[[Browser]]"

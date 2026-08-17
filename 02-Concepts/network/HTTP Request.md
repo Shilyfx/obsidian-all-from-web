@@ -10,7 +10,7 @@ aliases:
 tags: []
 track: web-foundation
 stage: 1
-learning_state: current
+learning_state: later
 primary_parent: "[[HTTP]]"
 prerequisites:
   - "[[URL]]"
@@ -145,13 +145,12 @@ Content-Type: application/json
 | --- | --- | --- |
 | HTTP Request | HTTP Request（HTTP 请求）是客户端发给服务器的一条消息，用来表达“我要访问什么资源”以及“我附带了什么信息”。 | 当前笔记的核心概念 |
 | URL | 描述访问方案、目标主机、路径、查询和片段的资源地址。 | 本笔记需要与它区分或建立连接 |
-| HTTP Request | 客户端发送给服务端的请求消息。 | 本笔记需要与它区分或建立连接 |
 | HTTP Response | 服务端返回的状态码、Headers 和 Body 组成的响应消息。 | 本笔记需要与它区分或建立连接 |
 | 工程约束 | 协议语义、连接生命周期、编码、缓存、代理和失败分类。 | 判断方案是否可靠 |
 
 ## 关系链
 
-[[HTTP]] → [[HTTP Request]] → [[URL]]；协议语义、连接生命周期、编码、缓存、代理和失败分类。
+[[URL]] → [[HTTP Request]] → [[HTTP Response]]；[[HTTP]] 提供请求—响应消息的协议语义。
 
 ## 当前掌握状态
 
