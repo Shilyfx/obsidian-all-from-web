@@ -4,7 +4,8 @@ domain: database
 status: seed
 level: 2
 created: 2026-08-17
-updated: 2026-08-17
+updated: 2026-08-18
+learning_state: parked
 aliases:
   - 数据库索引
 tags: []

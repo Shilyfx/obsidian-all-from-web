@@ -4,7 +4,8 @@ domain: browser
 status: seed
 level: 3
 created: 2026-08-17
-updated: 2026-08-17
+updated: 2026-08-18
+learning_state: parked
 aliases:
   - Chromium 架构
   - Chrome 多进程架构

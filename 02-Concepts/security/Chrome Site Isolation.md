@@ -4,7 +4,8 @@ domain: security
 status: seed
 level: 3
 created: 2026-08-17
-updated: 2026-08-17
+updated: 2026-08-18
+learning_state: parked
 aliases:
   - Chrome 站点隔离
   - Site Isolation

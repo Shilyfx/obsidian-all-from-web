@@ -4,7 +4,8 @@ domain: browser
 status: seed
 level: 3
 created: 2026-08-17
-updated: 2026-08-17
+updated: 2026-08-18
+learning_state: parked
 aliases:
   - Chrome 存储
   - 浏览器端状态
