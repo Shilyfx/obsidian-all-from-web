@@ -1,5 +1,9 @@
 # Vault Audit — 2026-08-18
 
+> **治理状态：partially fixed / manual review**
+
+已完成基线审计、控制规范、学习可见性迁移、Stage 1 教学视图、未来阶段 Canvas 和 Reference 入口治理。旧模板自链、历史占位链接、系统图节点数和课程缺口按安全边界保留在 Manual Review，未批量猜测修复。
+
 > 维护报告，不是学习入口。本报告基于 baseline `a4224b58fb2fbd425ab82617705590265f84e5e3` 的只读审计；本阶段只记录问题，不提前治理正文。
 
 **治理状态：** `audit completed / governance pending / manual review`
