@@ -1,9 +1,10 @@
 ---
-type: moc
+type: glossary
 domain: web
 status: active
+learning_state: reference
 created: 2026-08-17
-updated: 2026-08-17
+updated: 2026-08-18
 aliases:
   - Web 术语索引
   - Web Glossary
@@ -23,6 +24,8 @@ source_quality: mixed
 这里集中解释学习路线中反复出现的专业术语。术语本身如果有独立机制，就跳转到对应 Concept；只有作为组成部分或实现细节时，才在这里给出定义并链接到上游和下游。
 
 ## 关系图
+
+> 这是术语之间的 Reference 关系图，不是学习路径；不要按图中箭头顺序推进课程。
 
 ```mermaid
 flowchart TD

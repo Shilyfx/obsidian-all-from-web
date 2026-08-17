@@ -2,8 +2,9 @@
 type: source
 domain: web
 status: active
+learning_state: reference
 created: 2026-08-17
-updated: 2026-08-17
+updated: 2026-08-18
 aliases:
   - 官方 Web 教学资料
   - Web Teaching Sources
@@ -22,7 +23,9 @@ source_quality: authoritative
 
 > 这里不是链接堆放区，而是按学习路径筛选后的教学入口。优先使用官方文档或维护主体明确的技术资料；具体知识仍写入对应 Concept，来源页只负责导航和版本线索。
 
-## 推荐阅读路径
+## Stage-based reference map（不是第二条学习路径）
+
+> 本页按 Stage 分组官方资料，用于查阅和回看，不替代 [[Learning-Path]]，也不产生第二条学习顺序。
 
 ```mermaid
 flowchart LR
