@@ -1,12 +1,14 @@
 ---
 title: "Obsidian Web/Application Learning Agent 运行规范"
 version: "2.0"
-status: active
+status: deprecated
 created: 2026-08-17
 language: zh-CN
 scope: "Web / Browser / HTTP / Frontend / Backend / Crawler / Browser Automation / Browser Extension"
 priority: "最高优先级项目规则"
 ---
+
+> **DEPRECATED / HISTORICAL ONLY**：v2 已由 `[[Obsidian_Web_Application_Learning_Agent_Spec_v3]]` 和仓库根目录 `[[AGENTS]]` 取代。不得依据本文件新增学习路径、状态或结构；仅可用于追溯历史决策。
 
 # Obsidian Web/Application Learning Agent 运行规范 v2.0
 

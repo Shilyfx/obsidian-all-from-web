@@ -97,7 +97,7 @@ Stage 6: Manifest → Content Script → Messaging → Service Worker → Storag
 
 ```yaml
 status: seed | understood | verified | applied | solid
-learning_state: current | next | later | parked | reference
+learning_state: current | next | later | completed | parked | reference
 ```
 
 - `status`：我掌握到什么程度；没有用户解释、实验或项目证据时，不得提升；
@@ -107,6 +107,7 @@ learning_state: current | next | later | parked | reference
 - `later`：本阶段稍后再看；
 - `parked`：保留但当前隐藏；
 - `reference`：查阅资料，不属于主学习路径。
+- `completed`：路径或课程项已完成，不代表用户已经掌握；掌握程度仍由 `status` 单独记录。
 
 未完成迁移的旧 Concept 不得自动当作 `understood` 或 `verified`。未添加 `learning_state` 的旧节点，在逐篇迁移前由 Home 层隐藏，不修改其真实 `status`。
 
