@@ -40,7 +40,7 @@ flowchart LR
   A -.-> G["Crawler / Automation / Extension"]
 ```
 
-从 Web 的六个区域理解系统位置即可。这里不展开节点细节，也不代表学习顺序；复杂双链和 Local Graph 保留在 Concept 层。
+从 Web 的主要区域理解系统位置即可。这里不展开节点细节，也不代表学习顺序；复杂双链和 Local Graph 保留在 Concept 层。
 
 ## 主要区域
 
@@ -64,7 +64,7 @@ flowchart LR
 - `parked`：保留但当前隐藏；
 - `reference`：查阅资料，不代表学习顺序。
 
-未迁移到新 Properties 的旧 Concept 不自动视为已掌握；在逐篇审计前，默认只通过当前 Home 页面隐藏，不修改用户的 `status`。
+`current`、`next` 和阶段以 `99-System/State/learning-state.json` 为真值；`learning_state: completed` 只有在 `status` 不再是 `seed` 时才成立。
 
 ## Reference
 

@@ -23,21 +23,16 @@ source_quality: authoritative
 
 > 这里不是链接堆放区，而是按学习路径筛选后的教学入口。优先使用官方文档或维护主体明确的技术资料；具体知识仍写入对应 Concept，来源页只负责导航和版本线索。
 
-## Stage-based reference map（不是第二条学习路径）
+## Stage-based reference index（不是第二条学习路径）
 
 > 本页按 Stage 分组官方资料，用于查阅和回看，不替代 [[Learning-Path]]，也不产生第二条学习顺序。
 
-```mermaid
-flowchart LR
-  A["HTTP 基础"] --> B["浏览器渲染"]
-  B --> C["DevTools / CDP"]
-  C --> D["HTTP Client 爬虫"]
-  C --> E["Chrome 自动化"]
-  D --> F["Scrapy 工程架构"]
-  E --> G["Context / Network 观测"]
-  F --> H["数据管道与可观测性"]
-  G --> H
-```
+- Stage 1：HTTP、Browser、DOM、Chrome Rendering 和 DevTools；
+- Stage 2：API、Backend、Route 和 Database；
+- Stage 3：Cookie、Session、Authentication、Authorization、SOP 和 CORS；
+- Stage 4：Crawler、HTTP Client、HTML Parser、Scrapy 和 Data Pipeline；
+- Stage 5：Browser Automation、Playwright、BrowserContext 和 Network Observation；
+- Stage 6：Chrome Extension Architecture 与 Chrome Extensions。
 
 ## 1. HTTP、浏览器与渲染
 
@@ -80,9 +75,3 @@ flowchart LR
 - 只把能支撑当前笔记机制的链接放入对应章节；
 - 外部页面用于理解和追踪版本，不能代替本仓库的实验、代码和实际观察；
 - 来源发生版本变化时，保留稳定入口并在笔记中注明具体版本或访问日期。
-
-## 当前掌握状态
-
-- 状态：active
-- 证据：已建立第一批官方教学资料与本仓库 Concept 的映射。
-- 下一步：从 MDN HTTP → Chrome Rendering → Scrapy Architecture 各选一篇，结合对应图示阅读。

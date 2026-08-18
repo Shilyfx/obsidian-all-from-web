@@ -23,7 +23,8 @@ source_quality: mixed
 
 这里集中解释学习路线中反复出现的专业术语。术语本身如果有独立机制，就跳转到对应 Concept；只有作为组成部分或实现细节时，才在这里给出定义并链接到上游和下游。
 
-## 关系图
+<details>
+<summary>Reference 关系图（不是学习路径）</summary>
 
 > 这是术语之间的 Reference 关系图，不是学习路径；不要按图中箭头顺序推进课程。
 
@@ -39,6 +40,8 @@ flowchart TD
   I["Scheduler / Rate Limit / Retry"] -.-> B
   J["DevTools / CDP / Observability"] -.-> E
 ```
+
+</details>
 
 ## 1. HTTP 与网络术语
 
@@ -137,13 +140,13 @@ flowchart TD
 ## 术语使用规则
 
 - Concept 正文第一次出现专业词时，必须写“中文解释 + 英文术语”，例如“请求调度（Request Scheduling）”；
-- 有独立机制的术语必须使用 `[[Concept]]` 双链；
+- 有独立机制的术语必须使用对应 Concept 的双链；
 - 只是实现细节的术语，必须在当前笔记的“关键术语”表中解释；
 - 不允许连续出现三个以上没有解释、没有双链、没有来源的专业名词；
 - 一个术语如果跨越多个层次，必须说明它在当前笔记中属于哪个层次。
 
-## 当前掌握状态
+## 使用边界
 
-- 状态：active
-- 证据：已建立 HTTP、Chrome、Crawler、Backend、Database 和 Security 的第一版术语映射。
-- 下一步：每次修订 Concept 时，从本索引检查首次出现的术语是否已经解释和关联。
+- 本页只负责术语定义、层次区分和查阅关系；
+- 当前学习位置以 [[Start-Here]]、[[Current-Stage]] 和 [[Learning-Path]] 为准；
+- 每次修订 Concept 时，从本索引检查首次出现的术语是否已经解释和关联。

@@ -10,6 +10,10 @@ priority: "最高优先级项目规则"
 
 > **DEPRECATED / HISTORICAL ONLY**：v2 已由 `[[Obsidian_Web_Application_Learning_Agent_Spec_v3]]` 和仓库根目录 `[[AGENTS]]` 取代。不得依据本文件新增学习路径、状态或结构；仅可用于追溯历史决策。
 
+> [!danger] 以下正文为历史快照
+> 从这里开始的“必须”“优先级”“执行规则”均为历史内容，不再生效。
+> 当前执行规则只看根目录 `AGENTS.md` 与 v3 规范。
+
 # Obsidian Web/Application Learning Agent 运行规范 v2.0
 
 > 本文件不是普通学习计划，而是 **Agent 的长期运行协议、教学规范、笔记规范、仓库维护 SOP 与质量验收标准**。
