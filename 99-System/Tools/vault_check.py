@@ -235,18 +235,30 @@ def check_state_alignment(
         root / "00-Home/Current-Stage.md",
         root / "00-Home/Learning-Path.md",
     ]
-    display_fields = {"current": "current_concept", "next": "next_concept"}
+    display_fields = {
+        "current": "current_concept",
+        "next": "next_concept",
+        "track": "track",
+        "stage": "stage",
+    }
     for path in display_files:
         if not path.exists():
             warnings.append(f"{rel(path, root)}: state display file is missing")
             continue
         _, meta = read_note(path)
-        for key, field in display_fields.items():
+        for key in ("current", "next", "track"):
+            field = display_fields[key]
             expected = state.get(key)
             actual = meta.get(field)
             if actual != expected:
                 errors.append(
                     f"{rel(path, root)}: {field}={actual!r} disagrees with state {key}={expected!r}"
+                )
+        if valid_stage:
+            actual_stage = stage_value(meta)
+            if actual_stage != stage:
+                errors.append(
+                    f"{rel(path, root)}: stage={actual_stage!r} disagrees with state stage={stage!r}"
                 )
 
     if not valid_stage:

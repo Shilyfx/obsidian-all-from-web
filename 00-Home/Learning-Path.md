@@ -1,6 +1,8 @@
 ---
 type: path
 status: active
+track: web-foundation
+stage: 1
 learning_state: current
 current_concept: Browser
 next_concept: URL
@@ -131,4 +133,4 @@ Page DOM
 - 每次教学结束只给一个主下一步；
 - 用户真实任务可以提前引入后置知识，但必须补回最低前置；
 - `status` 表示掌握程度，`learning_state` 表示当前是否出现在学习视野；两者不能互换；
-- `learning_state: completed` 只有在通过当前 Stage Gate 且 `status != seed` 后才允许使用。
+- Concept 只有通过自身 Concept Gate，且 `status` 不再是 `seed` 后，才允许使用 `learning_state: completed`；Stage Gate 只控制当前 Stage 是否可以切换到下一 Stage，不阻止已经通过 Concept Gate 的单个 Concept 标记为 `completed`。
