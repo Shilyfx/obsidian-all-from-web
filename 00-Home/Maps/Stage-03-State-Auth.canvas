@@ -1,19 +1,19 @@
 {
   "nodes": [
-    {"id":"question","type":"text","text":"问题：一次请求如何携带并验证用户状态？","x":0,"y":-140,"width":340,"height":80},
-    {"id":"cookie","type":"file","file":"02-Concepts/security/Cookie.md","x":0,"y":0,"width":190,"height":80},
-    {"id":"session","type":"file","file":"02-Concepts/security/Session.md","x":250,"y":0,"width":190,"height":80},
-    {"id":"authentication","type":"file","file":"02-Concepts/backend/Authentication.md","x":500,"y":0,"width":220,"height":80},
-    {"id":"authorization","type":"file","file":"02-Concepts/backend/Authorization.md","x":780,"y":0,"width":220,"height":80},
-    {"id":"cors","type":"file","file":"02-Concepts/security/CORS.md","x":1060,"y":0,"width":190,"height":80},
-    {"id":"sop","type":"file","file":"02-Concepts/security/Same-Origin Policy.md","x":1310,"y":0,"width":220,"height":80}
+    {"id":"question","type":"text","text":"问题：身份从哪里来？\nBrowser State / Cookie / Token","x":0,"y":-160,"width":300,"height":90},
+    {"id":"authentication","type":"text","text":"Authentication","x":300,"y":0,"width":210,"height":80},
+    {"id":"session","type":"text","text":"Session / User","x":580,"y":0,"width":210,"height":80},
+    {"id":"authorization","type":"text","text":"Authorization","x":860,"y":0,"width":210,"height":80},
+    {"id":"resource","type":"text","text":"Protected Resource","x":1140,"y":0,"width":230,"height":80},
+    {"id":"origin","type":"text","text":"Origin / SOP","x":580,"y":160,"width":200,"height":80},
+    {"id":"cors","type":"text","text":"CORS","x":860,"y":160,"width":160,"height":80}
   ],
   "edges": [
-    {"id":"e1","fromNode":"question","toNode":"cookie","fromSide":"bottom","toSide":"top"},
-    {"id":"e2","fromNode":"cookie","toNode":"session","fromSide":"right","toSide":"left"},
-    {"id":"e3","fromNode":"session","toNode":"authentication","fromSide":"right","toSide":"left"},
-    {"id":"e4","fromNode":"authentication","toNode":"authorization","fromSide":"right","toSide":"left"},
-    {"id":"e5","fromNode":"authorization","toNode":"cors","fromSide":"right","toSide":"left"},
-    {"id":"e6","fromNode":"cors","toNode":"sop","fromSide":"right","toSide":"left"}
+    {"id":"e1","fromNode":"question","toNode":"authentication","fromSide":"right","toSide":"left"},
+    {"id":"e2","fromNode":"authentication","toNode":"session","fromSide":"right","toSide":"left"},
+    {"id":"e3","fromNode":"session","toNode":"authorization","fromSide":"right","toSide":"left"},
+    {"id":"e4","fromNode":"authorization","toNode":"resource","fromSide":"right","toSide":"left"},
+    {"id":"e5","fromNode":"question","toNode":"origin","fromSide":"bottom","toSide":"top"},
+    {"id":"e6","fromNode":"origin","toNode":"cors","fromSide":"right","toSide":"left"}
   ]
 }

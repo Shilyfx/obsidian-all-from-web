@@ -5,6 +5,8 @@ status: seed
 level: 3
 created: 2026-08-17
 updated: 2026-08-18
+track: web-application
+stage: 3
 learning_state: later
 aliases:
   - 认证

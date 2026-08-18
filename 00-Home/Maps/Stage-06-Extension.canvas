@@ -1,19 +1,21 @@
 {
   "nodes": [
-    {"id":"question","type":"text","text":"问题：如何把页面能力封装成 Chrome 扩展？","x":0,"y":-140,"width":360,"height":80},
-    {"id":"architecture","type":"file","file":"02-Concepts/extension/Chrome Extension Architecture.md","x":0,"y":0,"width":260,"height":80},
-    {"id":"manifest","type":"text","text":"Manifest\n扩展声明","x":330,"y":0,"width":200,"height":80},
-    {"id":"content","type":"text","text":"Content Script\n页面侧代码","x":600,"y":0,"width":220,"height":80},
-    {"id":"messaging","type":"text","text":"Messaging\n上下文通信","x":890,"y":0,"width":200,"height":80},
-    {"id":"service","type":"text","text":"Service Worker\n后台事件","x":1160,"y":0,"width":220,"height":80},
-    {"id":"storage","type":"text","text":"Extension Storage\n状态保存","x":1450,"y":0,"width":220,"height":80}
+    {"id":"page","type":"text","text":"问题：扩展如何连接页面与后台？\nPage DOM","x":0,"y":0,"width":280,"height":90},
+    {"id":"content","type":"text","text":"Content Script","x":360,"y":0,"width":210,"height":80},
+    {"id":"messaging","type":"text","text":"Messaging","x":640,"y":0,"width":190,"height":80},
+    {"id":"service","type":"text","text":"Service Worker","x":900,"y":0,"width":220,"height":80},
+    {"id":"storage","type":"text","text":"Storage / Backend","x":1190,"y":0,"width":240,"height":80},
+    {"id":"manifest","type":"text","text":"Manifest\n旁侧配置","x":640,"y":170,"width":200,"height":80}
   ],
   "edges": [
-    {"id":"e1","fromNode":"question","toNode":"architecture","fromSide":"bottom","toSide":"top"},
-    {"id":"e2","fromNode":"architecture","toNode":"manifest","fromSide":"right","toSide":"left"},
-    {"id":"e3","fromNode":"manifest","toNode":"content","fromSide":"right","toSide":"left"},
-    {"id":"e4","fromNode":"content","toNode":"messaging","fromSide":"right","toSide":"left"},
+    {"id":"e1","fromNode":"page","toNode":"content","fromSide":"right","toSide":"left"},
+    {"id":"e2","fromNode":"content","toNode":"page","fromSide":"left","toSide":"right"},
+    {"id":"e3","fromNode":"content","toNode":"messaging","fromSide":"right","toSide":"left"},
+    {"id":"e4","fromNode":"messaging","toNode":"content","fromSide":"left","toSide":"right"},
     {"id":"e5","fromNode":"messaging","toNode":"service","fromSide":"right","toSide":"left"},
-    {"id":"e6","fromNode":"service","toNode":"storage","fromSide":"right","toSide":"left"}
+    {"id":"e6","fromNode":"service","toNode":"messaging","fromSide":"left","toSide":"right"},
+    {"id":"e7","fromNode":"service","toNode":"storage","fromSide":"right","toSide":"left"},
+    {"id":"e8","fromNode":"storage","toNode":"service","fromSide":"left","toSide":"right"},
+    {"id":"e9","fromNode":"manifest","toNode":"messaging","fromSide":"top","toSide":"bottom"}
   ]
 }
