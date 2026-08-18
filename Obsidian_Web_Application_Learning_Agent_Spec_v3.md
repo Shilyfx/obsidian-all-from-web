@@ -109,6 +109,12 @@ learning_state: current | next | later | completed | parked | reference
 - `reference`：查阅资料，不属于主学习路径。
 - `completed`：路径或课程项已完成，不代表用户已经掌握；掌握程度仍由 `status` 单独记录。
 
+当前 `current`、`next` 和 `stage` 的唯一机器可读来源是 `99-System/State/learning-state.json`；规范中的 Browser/URL 仅可作为带日期的示例，不是永久规则。
+
+`primary_parent` 表示 ontology / 结构归属；`prerequisites` 表示学习前置；`next` 表示学习后续；`related` 表示非主序关联。不得用学习顺序替代 `primary_parent`。
+
+不变量：`learning_state: completed` 时，`status` 不能为 `seed`。状态路径为 `later -> next -> current -> completed`，具体推进必须经过当前 Stage 的 Gate 和用户证据。
+
 未完成迁移的旧 Concept 不得自动当作 `understood` 或 `verified`。未添加 `learning_state` 的旧节点，在逐篇迁移前由 Home 层隐藏，不修改其真实 `status`。
 
 ### 5.1 笔记存在不等于用户已学会

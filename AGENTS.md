@@ -13,13 +13,14 @@
 
 ## 2. 当前学习窗口
 
-1. 当前学习焦点只有 `Browser`，它的 `learning_state` 必须是 `current`。
-2. 当前主线下一步只有 `URL`，它的 `learning_state` 必须是 `next`。
-3. `current` 和 `next` 在 Concept 文件中各自最多一个；不得为了好看制造多个主线节点。
-4. 当前状态不是掌握状态。没有用户证据时，Concept 的 `status` 保持 `seed`。
-5. 不得因为笔记存在、笔记变长、建立双链、进入 Graph、完成整理或提出问题而提升状态。
-6. 不得自动把 `parked` 节点推进为 `later`、`next` 或 `current`。
-7. 不得因为一阶段笔记完成而批量推进后续阶段。
+1. 动态学习状态的唯一机器可读来源是 `99-System/State/learning-state.json`。
+2. Agent 必须从 State 文件读取当前 `track`、`stage`、`current` 和 `next`，不得把某个 Concept 永久写死为 current 或 next。
+3. 截至 2026-08-18 的示例状态是 `Browser`/`URL`；示例不是规则，未来推进必须同步更新 State 与展示副本。
+4. 同一 `track` 内 `current` 和 `next` 各自最多一个；不得为了好看制造多个主线节点。
+5. 当前状态不是掌握状态。没有用户证据时，Concept 的 `status` 保持 `seed`。
+6. 不得因为笔记存在、笔记变长、建立双链、进入 Graph、完成整理或提出问题而提升状态。
+7. 不得自动把 `parked` 节点推进为 `later`、`next` 或 `current`。
+8. 不得因为一阶段笔记完成而批量推进后续阶段。
 
 ## 3. 允许的枚举
 
@@ -41,14 +42,21 @@ Concept 的 `learning_state` 只能使用以下值：
 current | next | later | completed | parked | reference
 ```
 
-`completed` 表示路径或课程项已经完成，不表示用户掌握该知识；它不能替代 `status`。
+`completed` 表示该 Concept 已通过当前 Stage 对它定义的最低 Gate，不表示它可以脱离掌握证据。
+
+```text
+learning_state: completed
+=> status != seed
+```
+
+如果 Gate 要求真实实验，通常需要 `status: verified` 或更高；如果 Gate 只要求用户解释，可以是 `status: understood`。状态路径是 `later -> next -> current -> completed`，但每次推进都必须有对应 Gate 和用户证据。
 
 ### 3.3 文件职责
 
 文件的 `type` 应与职责一致：
 
 ```text
-concept | map | glossary | source | system-spec | audit | home
+concept | home | dashboard | path | moc | map | glossary | source | system-spec | audit
 ```
 
 无法安全判断类型时不要猜，写入审计报告的 Manual Review。
@@ -76,7 +84,8 @@ concept | map | glossary | source | system-spec | audit | home
 2. 单图只回答一个问题；图中最多七个有意义节点。
 3. 图下必须有一段解释节点顺序、输入输出和边界；图不是装饰。
 4. 超过七个节点的系统关系放入 Canvas 或 System Map，不塞进当前 Concept。
-5. Canvas 也遵守七节点规则；未来阶段地图可以用文本节点表达尚未建立的未来概念，但不得创建对应 Markdown。
+5. Teaching Canvas 默认不超过七个主要节点；System Map 可以超过七个，但必须分组、低密度，且不能作为当前学习入口。
+6. 未来阶段地图可以用文本节点表达尚未建立的未来概念，但不得因此创建对应 Markdown。
 
 ## 6. 关系与链接纪律
 
@@ -86,6 +95,16 @@ concept | map | glossary | source | system-spec | audit | home
 4. 不得把同名自链、通用词、模板占位符或无关词汇当作知识关系。
 5. 任何新增关系都要能用一句话说明“为什么从 A 到 B”。
 6. 不为了消除 Graph 中的孤点而虚构关系；孤点可以保留为 parked/reference。
+
+### 6.1 Metadata relation semantics
+
+Concept metadata 的关系字段含义必须分开：
+
+1. `primary_parent` 表示 ontology / 结构归属，不表示学习顺序。
+2. `prerequisites` 表示学习前置条件。
+3. `next` 表示学习后续节点。
+4. `related` 表示非主序关联。
+5. 不得因为 A 在学习顺序上位于 B 前面，就把 A 写成 B 的 `primary_parent`。
 
 ## 7. Concept 与阶段边界
 
