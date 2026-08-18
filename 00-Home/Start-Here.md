@@ -4,6 +4,8 @@ status: active
 track: web-foundation
 stage: 1
 learning_state: current
+current_concept: Browser
+next_concept: URL
 related:
   - "[[Current-Stage]]"
   - "[[Learning-Path]]"

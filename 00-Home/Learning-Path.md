@@ -2,6 +2,8 @@
 type: path
 status: active
 learning_state: current
+current_concept: Browser
+next_concept: URL
 related:
   - "[[Start-Here]]"
   - "[[Current-Stage]]"

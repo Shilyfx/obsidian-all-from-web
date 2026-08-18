@@ -188,7 +188,7 @@ def load_state(root: Path, errors: List[str]) -> Optional[Dict[str, object]]:
     missing = sorted(required - set(data))
     if missing:
         errors.append(f"{rel(path, root)}: missing keys {missing}")
-    if not isinstance(data.get("stage"), int):
+    if type(data.get("stage")) is not int:
         errors.append(f"{rel(path, root)}: stage must be an integer")
     for key in ("track", "current", "next", "last_updated"):
         if not isinstance(data.get(key), str) or not str(data.get(key)).strip():
@@ -213,6 +213,7 @@ def check_state_alignment(
         return
     track = str(state.get("track", ""))
     stage = state.get("stage")
+    valid_stage = type(stage) is int
     for key, expected_learning in (("current", "current"), ("next", "next")):
         name = str(state.get(key, ""))
         matches = find_concept(concepts, name)
@@ -224,7 +225,7 @@ def check_state_alignment(
             errors.append(f"{rel(matches[0], root)}: state {key} disagrees with learning_state")
         if meta.get("track") != track:
             errors.append(f"{rel(matches[0], root)}: state {key} disagrees with track")
-        if stage_value(meta) != stage:
+        if valid_stage and stage_value(meta) != stage:
             errors.append(f"{rel(matches[0], root)}: state {key} disagrees with stage")
     if state.get("current") == state.get("next"):
         errors.append("state current and next must be different Concepts")
@@ -234,17 +235,24 @@ def check_state_alignment(
         root / "00-Home/Current-Stage.md",
         root / "00-Home/Learning-Path.md",
     ]
+    display_fields = {"current": "current_concept", "next": "next_concept"}
     for path in display_files:
         if not path.exists():
             warnings.append(f"{rel(path, root)}: state display file is missing")
             continue
-        text, _ = read_note(path)
-        for key in ("current", "next"):
-            name = str(state.get(key, ""))
-            if name not in text:
-                errors.append(f"{rel(path, root)}: does not display state {key}={name}")
+        _, meta = read_note(path)
+        for key, field in display_fields.items():
+            expected = state.get(key)
+            actual = meta.get(field)
+            if actual != expected:
+                errors.append(
+                    f"{rel(path, root)}: {field}={actual!r} disagrees with state {key}={expected!r}"
+                )
 
-    expected_canvas = f"Stage-{int(stage):02d}-"
+    if not valid_stage:
+        return
+
+    expected_canvas = f"Stage-{stage:02d}-"
     canvases = [
         path for path in sorted((root / "00-Home/Maps").glob("*.canvas"))
         if path.name.startswith(expected_canvas)
@@ -255,15 +263,18 @@ def check_state_alignment(
         path = canvases[0]
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-            visible = "\n".join(
-                str(node.get("text", "")) + " " + str(node.get("file", ""))
+            node_texts = [
+                str(node.get("text", ""))
                 for node in data.get("nodes", [])
                 if isinstance(node, dict)
-            )
-            for key in ("current", "next"):
+            ]
+            markers = {"current": "[current]", "next": "[next]"}
+            for key, marker in markers.items():
                 name = str(state.get(key, ""))
-                if name not in visible:
-                    errors.append(f"{rel(path, root)}: does not display state {key}={name}")
+                if not any(name in node_text and marker in node_text for node_text in node_texts):
+                    errors.append(
+                        f"{rel(path, root)}: no node marks state {key}={name} with {marker}"
+                    )
         except (OSError, UnicodeDecodeError, json.JSONDecodeError):
             pass
 
