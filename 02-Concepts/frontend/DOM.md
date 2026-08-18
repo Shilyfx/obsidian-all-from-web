@@ -30,9 +30,9 @@ source_quality: mixed
 
 ### 一句话解释
 
-DOM（Document Object Model，文档对象模型）是 Web 文档的标准化对象模型和编程接口。浏览器把 HTML 文本解析成由 `Document`、`Element`、`Text` 等节点组成的运行时树，JavaScript 通过这套接口读取、修改结构，并监听事件。
+DOM（Document Object Model，文档对象模型）是 Web 文档的标准化对象模型和编程接口。浏览器把 HTML 文本解析成由 `Document`、`Element`、`Text` 等节点组成的运行时树，JavaScript 和 DevTools 可以通过这套接口读取、修改节点。
 
-DOM 不只是“HTML 的树形副本”：它还规定了节点对象之间的关系、属性与方法、事件传播以及文档变化的观察方式。
+DOM 不只是“HTML 的树形副本”：它还规定了节点对象之间的关系、属性和方法。
 
 ### 先回答一个问题：DOM 和 HTML 到底是什么关系？
 
@@ -45,21 +45,22 @@ flowchart LR
   A["HTML 文本"] --> B["HTML Parser"]
   B --> C["DOM Tree"]
   C --> D["JavaScript / DevTools"]
-  D --> E["页面更新"]
 ```
 
 从 HTML 文本开始，解析器创建运行时 DOM，脚本和 DevTools 再读取或修改它。当前只需要记住 DOM 是运行时对象，不是服务器原始 HTML；CSSOM、Render Tree 和 Layout 暂时只作为后续关联。
 
-### 它在系统中的位置
+### 最小闭环
 
 ```text
 [[HTTP Response]] Body（HTML 文本）
 → HTML Parser
-→ DOM Document Object
-→ [[JavaScript Runtime]] 读取 / 修改 / 监听
-→ CSSOM + [[Chrome Rendering Pipeline]]
-→ Layout / Paint / Composite
+→ DOM runtime tree
+→ JavaScript / DevTools 读取和修改
 ```
+
+### Console 最小实验
+
+在页面 Console 执行 `document.querySelector('h1').textContent = 'Changed'`，观察 Elements 中的节点文字变化。这个实验只验证 DOM 是运行时对象，不讨论事件传播或渲染流水线。
 
 ## Later
 

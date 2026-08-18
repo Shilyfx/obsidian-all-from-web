@@ -10,9 +10,8 @@ tags: []
 track: web-foundation
 stage: 1
 learning_state: later
-primary_parent: "[[URL]]"
+primary_parent: null
 prerequisites:
-  - "[[Browser]]"
   - "[[URL]]"
 next:
   - "[[HTTP Request]]"

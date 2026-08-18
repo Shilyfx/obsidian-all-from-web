@@ -13,7 +13,7 @@ stage: 1
 learning_state: later
 primary_parent: "[[HTTP]]"
 prerequisites:
-  - "[[URL]]"
+  - "[[HTTP]]"
 next:
   - "[[HTTP Response]]"
 related:

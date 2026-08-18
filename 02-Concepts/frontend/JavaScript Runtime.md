@@ -9,6 +9,11 @@ learning_state: later
 aliases:
   - JavaScript 运行时
 tags: []
+track: web-foundation
+stage: 1
+primary_parent: "[[Browser]]"
+prerequisites:
+  - "[[DOM]]"
 related:
   - "[[Browser]]"
   - "[[DOM]]"
@@ -23,7 +28,7 @@ source_quality: mixed
 
 ### 一句话解释
 
-JavaScript Runtime 是执行 JavaScript 代码并提供对象、事件和异步能力的运行环境；在浏览器中，它还连接 DOM、Fetch 等 Web API。
+JavaScript Runtime 是执行 JavaScript 代码并提供对象、事件和异步能力的运行环境；在浏览器中，它还连接 DOM、事件等 Web API。
 
 ### 先回答一个问题：脚本为什么能改变页面并发起请求？
 
@@ -31,25 +36,20 @@ JavaScript Runtime 是执行 JavaScript 代码并提供对象、事件和异步�
 flowchart LR
   A["JavaScript Code"] --> B["Runtime Engine"]
   B --> C["Browser Web APIs"]
-  C --> D["DOM"]
-  C --> E["Fetch / Events"]
-  D --> F["Page Behavior"]
-  E --> F
+  C --> D["DOM / Event"]
 ```
 
-JavaScript 语言本身只提供语言能力；浏览器宿主通过 Web APIs 把 DOM、Fetch、定时器和事件接入运行时，所以脚本才能读取页面、修改节点或请求数据。
+JavaScript 语言本身只提供语言能力；浏览器宿主通过 Web APIs 把 DOM 和事件接入运行时，所以脚本才能读取页面、修改节点并响应页面行为。
 
 ### 当前只需要记住
 
 - JavaScript 语言、Runtime Engine 和 Browser Web APIs 是三个层次；
 - DOM 是脚本操作页面的主要对象；
-- Fetch API 是脚本调用浏览器网络能力的接口；
-- `async/await` 改变写法，不会把网络请求变成同步阻塞；
-- 页面卡顿可能来自长时间同步任务，而不是网络慢。
+- 事件是浏览器把页面行为交给脚本的一种 Web API 机制。
 
 ### 最小观察
 
-在 Chrome DevTools Console 中先执行同步代码，再调用一个定时器或 `fetch()`，通过 Console、Sources 和 Network 对照“脚本调用—Web API—页面/网络结果”。
+在 Chrome DevTools Console 中执行 `document.title` 或读取一个 DOM 节点，通过 Console 对照“JavaScript 代码—Browser Runtime—Web API—DOM”。
 
 ## Later
 

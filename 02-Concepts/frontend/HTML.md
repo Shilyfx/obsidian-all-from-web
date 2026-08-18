@@ -5,9 +5,14 @@ status: seed
 level: 2
 created: 2026-08-17
 updated: 2026-08-18
+track: web-foundation
+stage: 1
 learning_state: later
 aliases: []
 tags: []
+primary_parent: null
+prerequisites:
+  - "[[HTTP Response]]"
 related:
   - "[[Browser]]"
   - "[[DOM]]"
@@ -41,11 +46,11 @@ HTML 是输入文本，不是 DOM，也不是服务器上的固定文件。页�
 - HTML 主要提供结构和语义，不等于 CSS 样式或 JavaScript 业务逻辑；
 - Network → Document → Response 看到的是原始响应文本；
 - DevTools → Elements 看到的是解析和脚本修改后的运行时 DOM；
-- 爬虫能否直接解析，取决于目标数据是否已经出现在 Response Body。
+- 当前先只比较 Document Response 与最终 DOM。
 
 ### 最小观察
 
-在 Chrome 中同时打开 Network → Document → Response、View Source 和 Elements：比较原始 HTML 与最终 DOM，确认是否有脚本在页面加载后改变结构。
+在 Chrome 中同时打开 Network → Document → Response、View Source 和 Elements：只比较原始 HTML 与最终 DOM 的结构差异。
 
 ## Later
 

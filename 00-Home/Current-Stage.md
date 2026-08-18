@@ -7,7 +7,6 @@ learning_state: current
 related:
   - "[[Start-Here]]"
   - "[[Learning-Path]]"
-  - "[[Fetch API]]"
   - "[[00-Home/Maps/Stage-01-Web-Foundation.canvas]]"
 ---
 
@@ -57,16 +56,14 @@ related:
 
 只做一次基础观察：
 
-1. 打开一个普通网页；
-2. 打开 Chrome DevTools；
-3. 进入 Network；
-4. 刷新页面；
-5. 找到 `Document` 请求；
-6. 观察 Request URL、Method、Status、Response；
-7. 进入 Elements；
-8. 找到页面上的可见文本；
-9. 观察这段文本是否出现在 DOM 中；
-10. 暂时不分析 Fetch/XHR。
+1. 打开 `https://example.com/`；
+2. 打开 Chrome DevTools → Network；
+3. 刷新页面；
+4. 找到 `Document` 请求；
+5. 观察 URL、Method、Status、Response；
+6. 进入 Elements，找到 `Example Domain`；
+7. 确认 Browser 同时完成资源获取和可观察页面结构的形成；
+8. 暂时不看 Fetch/XHR。
 
 实验结果留给用户实际执行后补充，Agent 不代填。
 

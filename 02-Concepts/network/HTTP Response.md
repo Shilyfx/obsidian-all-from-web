@@ -11,7 +11,7 @@ tags: []
 track: web-foundation
 stage: 1
 learning_state: later
-primary_parent: "[[HTTP Request]]"
+primary_parent: "[[HTTP]]"
 prerequisites:
   - "[[HTTP Request]]"
 next:

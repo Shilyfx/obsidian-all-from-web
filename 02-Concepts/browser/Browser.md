@@ -35,26 +35,23 @@ Browser（浏览器）同时扮演两个角色：它是根据 URL 获取资源�
 ```mermaid
 flowchart LR
   A["Browser"] --> B["Web Client"]
-  B --> C["URL / HTTP"]
-  C --> D["Document / Resources"]
-  A --> E["Page Runtime"]
-  E --> F["DOM / JavaScript"]
-  F --> G["User Interaction"]
+  B --> C["Resource Access"]
+  A --> D["Page Runtime"]
+  D --> E["Page Interaction"]
 ```
 
-上面的两条分支不是两个产品：左侧负责取得文档和资源，右侧负责把 HTML、CSS、JavaScript 组织成运行中的页面。一次导航通常从 URL 开始，但页面显示出来后还可能继续产生脚本、样式、图片和 Fetch/XHR 请求。
+上面的两条分支不是两个产品：左侧负责取得资源，右侧负责把页面组织成可交互的运行环境。当前只需要知道 Browser 同时具备这两个角色。
 
 ### 当前只需要记住
 
 - Browser 不是网页文件，也不是服务器；
-- Browser 是 HTTP 的常见客户端；
-- Browser 的 `Document` 请求通常返回 HTML 文档，不等于磁盘上的 `.html` 文件；
-- 外部 CSS、JavaScript、图片和字体通常会产生独立资源请求；
-- JavaScript 可以在文档到达后继续请求数据并修改 [[DOM]]。
+- Browser 是 Web Client；
+- Browser 是 Page Runtime；
+- Browser ≠ 网页 ≠ 服务器。
 
 ### 最小观察
 
-在 Chrome 中打开 DevTools → Network，刷新页面，先只区分 `Document`、`Script`、`Stylesheet` 和 `Fetch/XHR`。选中 `Document` 查看它的 Response，再选中后续 Fetch/XHR 比较两者的 URL、Headers 和 Body。
+在 Chrome 中打开 DevTools → Network，刷新页面，找到 `Document` 请求，观察 URL、Method、Status 和 Response；再到 Elements 找到页面上的可见文本。
 
 ## Later
 

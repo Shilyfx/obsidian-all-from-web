@@ -11,8 +11,9 @@ tags: []
 track: web-foundation
 stage: 1
 learning_state: next
-primary_parent: "[[Browser]]"
-prerequisites: []
+primary_parent: null
+prerequisites:
+  - "[[Browser]]"
 next:
   - "[[HTTP]]"
 related:
