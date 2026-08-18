@@ -161,6 +161,6 @@ Navigation
 
 - 状态：seed
 - 证据：已建立基础笔记，尚无用户对真实页面的观察结果。
-- 下一步：完成一次 Network 观察，用自己的话区分 Document、资源请求和 Fetch/XHR。
+- 下一步：完成 `https://example.com/` 的基础观察，并用自己的话解释 Browser 的两个角色：Web Client 与 Page Runtime。
 
 </details>

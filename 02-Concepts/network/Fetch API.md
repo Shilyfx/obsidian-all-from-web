@@ -16,8 +16,7 @@ primary_parent: "[[JavaScript Runtime]]"
 prerequisites:
   - "[[JavaScript Runtime]]"
   - "[[HTTP Response]]"
-next:
-  - "JSON"
+next: []
 related:
   - "[[JavaScript Runtime]]"
   - "[[HTTP Request]]"
@@ -58,6 +57,8 @@ JavaScript 调用 fetch()
 ```
 
 `fetch()` 返回的 Promise fulfilled，只表示请求得到了可交付给脚本处理的响应对象；它不自动代表 HTTP 状态是 2xx，也不代表业务操作成功。
+
+后续数据格式 checkpoint：JSON；JSON 是数据格式，不是本仓库单独创建的 Concept。
 
 ## Later
 

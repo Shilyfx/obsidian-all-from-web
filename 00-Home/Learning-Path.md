@@ -29,12 +29,20 @@ Browser
 
 当前展示状态由 State 文件驱动，当前焦点仍为 `Browser`，唯一下一步仍为 `URL`。用户尚未完成 Browser 实验，因此不自动推进。
 
-### Stage 1 Gate
+### Current Concept Gate：Browser → URL
 
-- [ ] 能用自己的话解释 Browser、URL、HTTP、Request/Response、HTML、DOM、JavaScript Runtime 的边界；
-- [ ] 能在 DevTools 找到 Document、Method、Status、Request/Response Headers；
-- [ ] 完成 `https://example.com/` 的 Document/Elements 观察实验；
-- [ ] 只有通过当前 Gate，才考虑进入 URL 之后的下一学习窗口。
+#### Browser Gate
+
+- [ ] 用户能用自己的话说明 Browser 的两个角色：Web Client 和 Page Runtime；
+- [ ] 用户完成 `https://example.com/` 基础实验：Network 中找到 Document，观察 URL / Method / Status / Response，并在 Elements 中找到 Example Domain。
+
+通过后才允许：Browser 使用 `learning_state: completed`、`status: verified`；URL 变为 `learning_state: current`；HTTP 变为 `learning_state: next`。本轮用户尚未完成实验，因此只写规则，不实际推进状态。
+
+### Stage 1 Gate：Stage 1 → Stage 2
+
+完整 Stage Gate 才要求对 Browser、URL、HTTP、Request/Response、HTML、DOM、JavaScript Runtime 和 Fetch API 达到最低理解并完成对应实验。
+
+Concept Gate 控制相邻 Concept 推进；Stage Gate 控制阶段切换。
 
 ## Stage 2 — Full-Stack Data Flow
 

@@ -81,12 +81,13 @@ Dataview 可以保留为管理检查工具，但不得成为默认学习入口�
 ## 4. 六阶段主线
 
 ```text
-Stage 1: Browser → URL → HTTP → Request → Response → HTML → DOM → JavaScript → Fetch → JSON
-Stage 2: Frontend → API → Backend → Route → Database → JSON → DOM
-Stage 3: Cookie → Session → Authentication → Authorization → CORS
-Stage 4: Crawler → HTTP Client → HTML Parser → API Crawling → Browser vs HTTP
-Stage 5: Playwright → Locator → BrowserContext → Network Observation
-Stage 6: Manifest → Content Script → Messaging → Service Worker → Storage → Backend
+Stage 1: Browser → URL → HTTP → HTTP Request → HTTP Response → HTML → DOM → JavaScript Runtime → Fetch API → JSON checkpoint
+Stage 2: User Action → Frontend → HTTP/API Request → Route / Backend → Database → API Response → DOM / UI
+Stage 3 Identity: Browser State → Cookie / Token → Authentication → Session / User → Authorization → Protected Resource
+          Cross-Origin: Origin → Same-Origin Policy → Cross-Origin Request → CORS
+Stage 4: HTML Response → HTTP Client + HTML Parser; API Response → HTTP Client + structured data; JavaScript / interaction required → Browser Automation → Data Pipeline
+Stage 5: Browser Automation → Playwright → BrowserContext → Page → Locator; Page → Network Observation; BrowserContext → Cookie / Storage
+Stage 6: Page DOM ↔ Content Script ↔ Messaging ↔ Service Worker ↔ Storage / Backend; Manifest is configuration / permission / entry declaration
 ```
 
 当前默认 Stage 1。除非真实任务阻塞，不把 Distributed Crawler、Crawl Observability、Chromium Architecture、CDP 高级能力、HTTP/2、HTTP/3、Queue、Webhooks、GraphQL 放入当前主学习路径。
@@ -159,7 +160,7 @@ related:
 - `related`：推荐 3～5 个；
 - 同一 `track` 的 `current` 总数最多 1，`next` 总数最多 1；
 - 正文自然链接不需要全部复制进 `related`；
-- `primary_parent`、`prerequisites`、`next` 表示学习关系，`related` 只表示辅助关联。
+- `prerequisites` 和 `next` 表示学习关系；`primary_parent` 表示 ontology / 系统结构归属；`related` 表示辅助关联。
 
 不要一次性修改所有 Concept Properties。优先修改当前主线的 3～5 个样板，再按用户真实学习推进逐篇迁移。
 

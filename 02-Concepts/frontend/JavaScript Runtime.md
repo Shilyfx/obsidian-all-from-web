@@ -30,7 +30,7 @@ source_quality: mixed
 
 JavaScript Runtime 是执行 JavaScript 代码并提供对象、事件和异步能力的运行环境；在浏览器中，它还连接 DOM、事件等 Web API。
 
-### 先回答一个问题：脚本为什么能改变页面并发起请求？
+### 先回答一个问题：脚本为什么能读取、修改页面并响应事件？
 
 ```mermaid
 flowchart LR

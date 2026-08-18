@@ -1,7 +1,7 @@
 {
   "nodes": [
-    {"id":"question","type":"text","text":"问题：身份从哪里来？\nBrowser State / Cookie / Token","x":0,"y":-160,"width":300,"height":90},
-    {"id":"authentication","type":"text","text":"Authentication","x":300,"y":0,"width":210,"height":80},
+    {"id":"question","type":"text","text":"问题：浏览器如何处理\n“身份状态”和“跨源访问”？","x":0,"y":-160,"width":360,"height":110},
+    {"id":"authentication","type":"text","text":"Cookie / Token\n→ Authentication","x":300,"y":0,"width":250,"height":90},
     {"id":"session","type":"text","text":"Session / User","x":580,"y":0,"width":210,"height":80},
     {"id":"authorization","type":"text","text":"Authorization","x":860,"y":0,"width":210,"height":80},
     {"id":"resource","type":"text","text":"Protected Resource","x":1140,"y":0,"width":230,"height":80},

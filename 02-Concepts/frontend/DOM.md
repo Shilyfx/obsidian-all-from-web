@@ -79,26 +79,29 @@ flowchart LR
 
 HTML 解析具有容错和修正行为，因此最终 DOM 不一定逐字对应 Network Response 中的原始 HTML。
 
-### 图示：HTML 如何变成 DOM 并继续影响页面
+### 图 A：DOM 核心运行关系
 
 ```mermaid
 flowchart LR
-  A["HTTP Response Body<br/>HTML 文本"] --> B["HTML Parser<br/>Tokenizer + Tree Builder"]
-  B --> C["DOM<br/>Document / Element / Text"]
-  C --> D["JavaScript Runtime<br/>Query / Mutate / Events"]
-  D --> C
-  C --> E["Style Calculation"]
-  F["CSSOM<br/>CSS 规则对象"] --> E
-  E --> G["Render Tree
-可参与绘制的对象"]
-  G --> H["Layout<br/>几何位置和尺寸"]
-  H --> I["Paint + Composite<br/>屏幕像素"]
-  D --> J["Fetch / XHR<br/>请求更多数据"]
-  J --> K["HTTP Request"]
-  K --> D
+  A["HTTP Response Body"] --> B["HTML Parser"]
+  B --> C["DOM"]
+  C <--> D["JavaScript Runtime"]
+  D --> E["Page Mutation"]
 ```
 
-这张图中的几个对象不在同一层：DOM 描述文档结构，CSSOM 描述样式规则，Render Tree 是结合结构和样式后用于显示的结果，Layout 和 Paint 才逐步走向屏幕像素。
+这张图只回答“响应如何变成可被脚本操作的运行时结构”：HTML Parser 创建 DOM，JavaScript Runtime 读取或修改 DOM，修改结果表现为 Page Mutation。Fetch/XHR 是脚本可能触发的后续网络行为，不放入 DOM 核心图。
+
+### 图 B：Rendering Reference
+
+```mermaid
+flowchart LR
+  A["DOM"] --> C["Style"]
+  B["CSSOM"] --> C
+  C --> D["Layout"]
+  D --> E["Paint / Composite"]
+```
+
+这张图只用于定位 DOM 与渲染的关系：DOM 和 CSSOM 参与样式计算，Style 结果进入 Layout，最后经过 Paint / Composite 生成屏幕像素。它不改变 DOM 的核心定义，也不代表当前学习顺序。
 
 ### DOM 的节点模型
 
