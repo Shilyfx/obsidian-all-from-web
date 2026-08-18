@@ -17,7 +17,7 @@ baseline: a4224b58fb2fbd425ab82617705590265f84e5e3
 - 基线提交：`a4224b58fb2fbd425ab82617705590265f84e5e3`
 - 工作分支：`codex/overnight-vault-audit-20260818`
 - 主分支：`main` 未修改，未推送
-- Phase 6 完成时 HEAD：`ef4e99654aa964ab16e6a1a2e773a85c298aea9a`
+- final audited branch HEAD: `4162f727a37b129dedc6b7eaec2ecb109b1706c2`
 - Concept：60 个
 - 最终 Markdown：72 个（包含本 After 报告）
 - Canvas：7 个，另有 `.gitignore` 和只读 QA 工具
